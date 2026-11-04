@@ -143,6 +143,9 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
           <Link to="/team" aria-label="Meet founder Salman" className="hidden sm:block">
             <FounderBadge compact />
           </Link>
+          <Link to="/team" aria-label="Meet founder Salman" className="founder-ring grid h-10 w-10 place-items-center rounded-full bg-card sm:hidden">
+            <FounderEmblem className="h-7 w-7" />
+          </Link>
           <AccountButton />
         </div>
       </div>
