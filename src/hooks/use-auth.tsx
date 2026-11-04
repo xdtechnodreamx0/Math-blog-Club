@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, [load, router, queryClient]);
 
-  const useTokens = useCallback(async (t: { access_token: string; refresh_token: string }) => {
+  const applyTokens = useCallback(async (t: { access_token: string; refresh_token: string }) => {
     const { error } = await supabase.auth.setSession(t);
     return error ? "Sign-in didn't work right now. Please try again." : null;
   }, []);
@@ -81,23 +81,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInStudent = useCallback(
     async (name: string, username: string) => {
       try {
-        return await useTokens(await studentFn({ data: { name, username } }));
+        return await applyTokens(await studentFn({ data: { name, username } }));
       } catch (e) {
         return message(e);
       }
     },
-    [studentFn, useTokens],
+    [studentFn, applyTokens],
   );
 
   const signInStaff = useCallback(
     async (id: string, password: string) => {
       try {
-        return await useTokens(await staffFn({ data: { id, password } }));
+        return await applyTokens(await staffFn({ data: { id, password } }));
       } catch (e) {
         return message(e);
       }
     },
-    [staffFn, useTokens],
+    [staffFn, applyTokens],
   );
 
   const signOut = useCallback(async () => {
