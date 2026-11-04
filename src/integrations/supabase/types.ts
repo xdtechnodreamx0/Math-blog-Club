@@ -14,16 +14,205 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      award_winners: {
+        Row: {
+          award: string
+          updated_at: string
+          winner: string
+        }
+        Insert: {
+          award: string
+          updated_at?: string
+          winner: string
+        }
+        Update: {
+          award?: string
+          updated_at?: string
+          winner?: string
+        }
+        Relationships: []
+      }
+      club_photos: {
+        Row: {
+          alt: string
+          caption: string
+          created_at: string
+          height: number
+          id: string
+          path: string
+          uploaded_by: string | null
+          width: number
+        }
+        Insert: {
+          alt: string
+          caption: string
+          created_at?: string
+          height?: number
+          id?: string
+          path: string
+          uploaded_by?: string | null
+          width?: number
+        }
+        Update: {
+          alt?: string
+          caption?: string
+          created_at?: string
+          height?: number
+          id?: string
+          path?: string
+          uploaded_by?: string | null
+          width?: number
+        }
+        Relationships: []
+      }
+      day_notes: {
+        Row: {
+          day: number
+          notes: string
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          day: number
+          notes: string
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          day?: number
+          notes?: string
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          username: string
+        }
+        Insert: {
+          created_at?: string
+          display_name: string
+          id: string
+          username: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      roster_members: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      staff_notes: {
+        Row: {
+          author_id: string
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+        }
+        Insert: {
+          author_id?: string
+          author_name: string
+          body: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author_id?: string
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      student_prompts: {
+        Row: {
+          created_at: string
+          id: string
+          prompt: string
+          stars: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          prompt: string
+          stars?: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          prompt?: string
+          stars?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "teacher" | "mentor" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +339,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["teacher", "mentor", "student"],
+    },
   },
 } as const
