@@ -45,12 +45,12 @@ function Shell({ children }: { children: ReactNode }) {
       </a>
       <TopBar drawer={drawer} onBurger={() => setDrawer((d) => !d)} />
 
-      <aside className="fixed bottom-0 left-0 top-16 z-30 hidden w-[250px] border-r bg-sidebar lg:block" aria-label="Sidebar">
+      <aside className="fixed bottom-0 left-0 top-16 z-30 hidden w-[250px] flex-col border-r bg-sidebar lg:flex" aria-label="Sidebar">
         <SideNav />
       </aside>
 
       <Sheet open={drawer} onOpenChange={setDrawer}>
-        <SheetContent side="left" className="w-[280px] bg-sidebar p-0">
+        <SheetContent side="left" className="flex w-[280px] flex-col gap-0 bg-sidebar p-0">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetDescription className="sr-only">Pages of the Math Blog Club website</SheetDescription>
           <div className="flex items-center gap-2 border-b px-5 py-4 font-display text-lg font-bold">
@@ -142,7 +142,7 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const { setOpen } = useHelper();
   return (
-    <nav id="mobile-menu" aria-label="Main" className="flex h-[calc(100%-1rem)] flex-col px-3 py-4">
+    <nav id="mobile-menu" aria-label="Main" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4">
       <ul className="space-y-1">
         {NAV.map(({ to, label, icon: Icon }) => (
           <li key={to}>
