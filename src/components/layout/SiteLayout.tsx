@@ -66,7 +66,7 @@ function Shell({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-2 border-b px-5 py-4 font-display text-lg font-bold">
             <span aria-hidden="true">🚀</span> {CONFIG.brand}
           </div>
-          <SideNav onNavigate={() => setDrawer(false)} />
+          <SideNav id="mobile-menu" onNavigate={() => setDrawer(false)} />
         </SheetContent>
       </Sheet>
 
@@ -197,7 +197,7 @@ function AccountButton() {
   );
 }
 
-function SideNav({ onNavigate }: { onNavigate?: () => void }) {
+function SideNav({ onNavigate, id }: { onNavigate?: () => void; id?: string }) {
   const { setOpen } = useHelper();
   const auth = useAuth();
   const staff = canEditContent(auth.roles);
@@ -208,7 +208,7 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
       ]
     : [{ to: "/auth" as const, label: "Sign in", icon: LogIn }];
   return (
-    <nav id="mobile-menu" aria-label="Main" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4">
+    <nav id={id} aria-label="Main" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4">
       <ul className="space-y-1">
         {NAV.map(({ to, label, icon: Icon }) => (
           <li key={to}>

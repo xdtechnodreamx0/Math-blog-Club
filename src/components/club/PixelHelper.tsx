@@ -59,7 +59,8 @@ function HelperWidget({ msgs, typing }: { msgs: Msg[]; typing: boolean }) {
   const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: reduce ? "auto" : "smooth" });
   }, [msgs, typing, open]);
 
   useEffect(() => {
@@ -98,7 +99,7 @@ function HelperWidget({ msgs, typing }: { msgs: Msg[]; typing: boolean }) {
           role="dialog"
           aria-modal="false"
           aria-label="Pixel, your club helper"
-          className="fixed inset-x-0 bottom-0 z-[70] flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border bg-card shadow-lift animate-in slide-in-from-bottom-8 fade-in-0 sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-3xl"
+          className="fixed inset-0 z-[70] flex h-dvh flex-col overflow-hidden border bg-card shadow-lift animate-in slide-in-from-bottom-8 fade-in-0 sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[560px] sm:w-[380px] sm:rounded-3xl"
         >
           <div className="flex items-center gap-3 bg-brand px-4 py-3 text-primary-foreground">
             <span className="grid h-11 w-11 place-items-center rounded-full bg-card">
