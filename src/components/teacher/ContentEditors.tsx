@@ -3,7 +3,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ImagePlus, Pencil, Save, Trash2, UserPlus, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { AWARDS, DAYS, ROSTER } from "@/lib/club-data";
+import { AWARDS, DAYS, ROSTER, TEACHER_PLANNING } from "@/lib/club-data";
 import { PHOTO_BUCKET, clubContentQuery, useUploadedPhotos } from "@/lib/club-content";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -361,6 +361,37 @@ export function RosterEditor() {
           </li>
         ))}
       </ol>
+    </Panel>
+  );
+}
+
+/* ---------------- Planning notes from the club PDF ---------------- */
+
+export function PlanningNotes() {
+  return (
+    <Panel title="Planning notes" intro="From the club's planning PDF. Only staff can see this.">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 className="font-bold">What to prepare for each day</h3>
+          <ul className="mt-2 space-y-2">
+            {TEACHER_PLANNING.perDay.map((d) => (
+              <li key={d.day} className="rounded-xl bg-muted/50 px-4 py-2">
+                <strong>Day {d.day}:</strong> {d.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="font-bold">Things required</h3>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {TEACHER_PLANNING.thingsRequired.map((t) => (
+              <li key={t} className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-secondary-foreground">
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Panel>
   );
 }

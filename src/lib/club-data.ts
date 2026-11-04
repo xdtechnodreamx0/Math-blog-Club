@@ -456,3 +456,15 @@ export const PROMPT_TIPS = [
 ];
 
 export const TEST_CHECKLIST = ["Pages", "Buttons", "Colours", "Pictures", "Easy to understand"];
+
+/* ---------- Teacher planning notes (from the club PDF, shown only on the teacher page) ---------- */
+
+export const TEACHER_PLANNING = {
+  perDay: [
+    { day: 1, note: "Live worksheet (ppt)" },
+    { day: 2, note: "Colour paper" },
+    { day: 3, note: "Printout websites and accessories" },
+    { day: 4, note: "Online activity and how to make websites" },
+  ],
+  thingsRequired: ["Making groups", "Online worksheet", "Booklet", "Attendance sheet", "Making parts", "Badges", "Laptops", "Multimedia"],
+};

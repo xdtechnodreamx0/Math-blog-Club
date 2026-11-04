@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageHeader, Section } from "@/components/club/Bits";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { AwardsEditor, DayNotesEditor, PhotosEditor, RosterEditor } from "@/components/teacher/ContentEditors";
+import { AwardsEditor, DayNotesEditor, PhotosEditor, PlanningNotes, RosterEditor } from "@/components/teacher/ContentEditors";
 import { AccountsManager, PromptNotebooks, StaffNotes } from "@/components/teacher/PeopleTools";
 import { useAuth } from "@/hooks/use-auth";
 import { canEditContent, canManageAccounts, mainRole, ROLE_LABEL } from "@/lib/accounts";
@@ -45,6 +45,7 @@ function TeacherPage() {
     ...(teacher ? [{ id: "accounts", label: "🔑 Accounts", el: <AccountsManager /> }] : []),
     { id: "notebooks", label: "💬 Notebooks", el: <PromptNotebooks /> },
     { id: "notes", label: "🗒️ Private notes", el: <StaffNotes /> },
+    { id: "planning", label: "📋 Planning", el: <PlanningNotes /> },
   ];
 
   return (
