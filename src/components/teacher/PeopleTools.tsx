@@ -49,8 +49,11 @@ export function AccountsManager() {
   const [resetFor, setResetFor] = useState<string | null>(null);
   const [newPw, setNewPw] = useState("");
 
+  const suggested = normalizeUsername(name.trim().split(/\s+/).slice(0, 2).join(".")).slice(0, 24);
+  const finalUsername = username || suggested;
+
   const create = useMutation({
-    mutationFn: () => createFn({ data: { displayName: name, username, password, role } }),
+    mutationFn: () => createFn({ data: { displayName: name, username: finalUsername, password, role } }),
     onSuccess: (res) => {
       toast.success(`Account made! Username: ${res.username}`);
       setName("");
@@ -64,7 +67,7 @@ export function AccountsManager() {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return void toast.error("Please add the person's name.");
-    if (!isValidUsername(username)) return void toast.error("Usernames need 3–24 letters or numbers (dots and dashes are fine).");
+    if (!isValidUsername(finalUsername)) return void toast.error("Usernames need 3–24 letters or numbers (dots and dashes are fine).");
     if (!isValidPassword(password)) return void toast.error(`Passwords need at least ${MIN_PASSWORD} characters.`);
     create.mutate();
   };
@@ -101,16 +104,14 @@ export function AccountsManager() {
             id="ac-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            onBlur={() => {
-              if (!username && name.trim()) setUsername(normalizeUsername(name.trim().split(/\s+/).slice(0, 2).join(".")).slice(0, 24));
-            }}
             maxLength={60}
             placeholder="e.g. Soha Salman"
           />
         </div>
         <div className="space-y-2">
           <Label htmlFor="ac-user">Username</Label>
-          <Input id="ac-user" autoCapitalize="none" value={username} onChange={(e) => setUsername(normalizeUsername(e.target.value))} maxLength={24} placeholder="e.g. soha.salman" />
+          <Input id="ac-user" autoCapitalize="none" value={username} onChange={(e) => setUsername(normalizeUsername(e.target.value))} maxLength={24} placeholder={suggested || "e.g. soha.salman"} />
+          {!username && suggested && <p className="text-xs text-muted-foreground">Leave empty to use “{suggested}”.</p>}
         </div>
         <div className="space-y-2">
           <Label htmlFor="ac-pass">Password</Label>
