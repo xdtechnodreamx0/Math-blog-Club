@@ -204,6 +204,7 @@
   --fun-teal-soft: oklch(0.3 0.05 182);
   --fun-teal-ink: oklch(0.88 0.08 182);
   --footer: oklch(0.13 0.03 265);
+  --gradient-hero: linear-gradient(135deg, oklch(0.23 0.06 265), oklch(0.21 0.07 293), oklch(0.2 0.045 220));
   --glass: oklch(0.17 0.03 265 / 0.85);
   --paper: oklch(0.27 0.02 260);
   --tape: oklch(0.7 0.1 95 / 0.55);
