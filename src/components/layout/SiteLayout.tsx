@@ -170,7 +170,8 @@ function AccountButton() {
     );
   }
   const staff = canEditContent(auth.roles);
-  const first = auth.profile?.display_name.split(" ")[0] ?? "Me";
+  const parts = auth.profile?.display_name.split(" ") ?? ["Me"];
+  const first = (/^(miss|mr|mrs|ms)\.?$/i.test(parts[0] ?? "") ? parts.slice(0, 2).join(" ") : parts[0]) || "Me";
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-primary bg-card px-3 text-sm font-bold text-foreground transition hover:bg-muted">
