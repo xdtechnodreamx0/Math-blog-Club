@@ -116,13 +116,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-mode="day" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MODE_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
-        <noscript>This site needs JavaScript to show the club's content.</noscript>
+        <noscript>This site needs JavaScript to show the club pages.</noscript>
         {children}
         <Scripts />
       </body>
