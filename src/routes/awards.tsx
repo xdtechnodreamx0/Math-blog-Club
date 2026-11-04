@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { AWARDS } from "@/lib/club-data";
+import { clubContentQuery } from "@/lib/club-content";
+import { mergeWinners } from "@/lib/club-merge";
 import { pageMeta } from "@/lib/seo";
 import { PageHeader, Reveal, Section } from "@/components/club/Bits";
 import { FUN } from "@/components/club/Art";
@@ -7,16 +10,19 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/awards")({
   head: () => pageMeta("Showcase awards", "The five Day 12 Website Showcase awards: Best Prompt Writer, Website Design, Teamwork, Creative Idea and Presentation."),
+  loader: ({ context }) => context.queryClient.ensureQueryData(clubContentQuery),
   component: Awards,
 });
 
 function Awards() {
+  const { data } = useSuspenseQuery(clubContentQuery);
+  const awards = mergeWinners(AWARDS, data.winners);
   return (
     <>
       <PageHeader eyebrow="🏆 Awards" emoji="🎉" title="Website Showcase Awards" intro="On Day 12 explorers presented their websites: the name, why they chose the topic, how they planned it, how they wrote the prompt and what AI created." />
       <Section>
         <ul className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {AWARDS.map((a, i) => {
+          {awards.map((a, i) => {
             const c = FUN[a.color];
             return (
               <Reveal as="li" key={a.title} delay={i * 100}>
