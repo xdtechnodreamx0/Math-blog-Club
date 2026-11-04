@@ -117,7 +117,7 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
           <span />
           <span />
         </button>
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-foreground sm:text-xl">
+        <Link to="/" className="flex items-center gap-2 whitespace-nowrap font-display text-base font-bold text-foreground sm:text-xl">
           <span aria-hidden="true" className="text-2xl">
             🚀
           </span>
@@ -160,7 +160,7 @@ function AccountButton() {
       <Link
         to="/auth"
         search={{ redirect: undefined }}
-        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+        className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 sm:px-4"
       >
         <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
       </Link>
