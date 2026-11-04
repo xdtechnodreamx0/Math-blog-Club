@@ -61,7 +61,7 @@ function Roster() {
           ) : (
             <ul className="mt-8 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
               {shown.map(({ name, i }, k) => {
-                const c = FUN[FUN_ORDER[i % FUN_ORDER.length]];
+                const c = FUN[FUN_ORDER[i % FUN_ORDER.length] ?? "blue"];
                 return (
                   <Reveal as="li" key={name} delay={Math.min(k, 12) * 40}>
                     <div className="card-fun lift flex h-full flex-col items-center p-5 text-center">

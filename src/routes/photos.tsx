@@ -21,7 +21,7 @@ function Photos() {
         <div className="mx-auto grid max-w-6xl gap-12 pt-4 sm:grid-cols-2 lg:grid-cols-3">
           {PHOTOS.map((p, i) => (
             <Reveal key={p.src} delay={i * 100}>
-              <PolaroidPhoto photo={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setOpen(i)} eager={i === 0} />
+              <PolaroidPhoto photo={p} tilt={TILTS[i % TILTS.length] ?? "0deg"} onOpen={() => setOpen(i)} eager={i === 0} />
             </Reveal>
           ))}
         </div>

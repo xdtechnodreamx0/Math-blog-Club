@@ -69,7 +69,7 @@ function About() {
           </Reveal>
           <ol className="mt-8 grid gap-4 sm:grid-cols-4 lg:grid-cols-7">
             {STEPS.map((s, i) => {
-              const c = FUN[FUN_ORDER[i % FUN_ORDER.length]];
+              const c = FUN[FUN_ORDER[i % FUN_ORDER.length] ?? "blue"];
               return (
                 <Reveal as="li" key={s.label} delay={i * 80} className="relative">
                   <div className={`card-fun lift flex h-full flex-col items-center p-4 text-center ${c.soft}`}>

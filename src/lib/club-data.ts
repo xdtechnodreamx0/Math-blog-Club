@@ -72,7 +72,7 @@ export function displayName(full: string, mode = CONFIG.nameDisplay): string {
   if (mode === "full") return full;
   const parts = full.trim().split(/\s+/);
   if (parts.length < 2) return full;
-  return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+  return `${parts[0]} ${(parts[parts.length - 1] ?? "")[0] ?? ""}.`;
 }
 
 export function filterRoster(names: string[], query: string): string[] {

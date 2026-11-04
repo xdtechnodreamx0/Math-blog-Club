@@ -23,7 +23,7 @@ function listJoin(items: string[]) {
 }
 
 export function buildPrompt(o: { topic: string; audience: string; colours: string; pages: string[]; style: string; features: string[] }) {
-  const [c1, c2] = o.colours.split("/").map((c) => c.toLowerCase());
+  const [c1 = "blue", c2 = "white"] = o.colours.split("/").map((c) => c.toLowerCase());
   let s = `Create a ${o.style.toLowerCase()} website about ${o.topic === "My Hobby" ? "my hobby" : `a ${o.topic.toLowerCase()}`} for ${o.audience.toLowerCase()}. `;
   s += `Use ${c1} and ${c2} colours. It should have ${listJoin(o.pages)} pages.`;
   if (o.features.length) s += ` Add ${listJoin(o.features.map((f) => f.toLowerCase()))}.`;
@@ -46,11 +46,11 @@ async function copyText(text: string) {
 }
 
 export function PromptBuilder() {
-  const [topic, setTopic] = useState(TOPICS[0]);
-  const [audience, setAudience] = useState(AUDIENCES[0]);
-  const [colours, setColours] = useState(COLOURS[0]);
+  const [topic, setTopic] = useState("Math Club");
+  const [audience, setAudience] = useState("Students");
+  const [colours, setColours] = useState("Blue/White");
   const [pages, setPages] = useState<string[]>(["Home", "About"]);
-  const [style, setStyle] = useState(STYLES[0]);
+  const [style, setStyle] = useState("Modern");
   const [features, setFeatures] = useState<string[]>(["Buttons"]);
   const [out, setOut] = useState("");
   const [msg, setMsg] = useState("");
@@ -167,7 +167,9 @@ export function CardPuzzle() {
       const j = i + d;
       if (j < 0 || j >= s.length) return s;
       const n = [...s];
-      [n[i], n[j]] = [n[j], n[i]];
+      const a = n[i] ?? null;
+      n[i] = n[j] ?? null;
+      n[j] = a;
       return n;
     });
   const filled = slots.filter(Boolean).length;
@@ -305,7 +307,7 @@ export function WeakStrong() {
   const [pair, setPair] = useState(0);
   const text = strong ? STRONG : WEAK;
   const { found } = scorePrompt(text);
-  const p = PROMPT_PAIRS[pair];
+  const p = PROMPT_PAIRS[pair] ?? PROMPT_PAIRS[0]!;
 
   return (
     <div className="space-y-8">

@@ -17,7 +17,7 @@ export function Lightbox({
 }) {
   const touchX = useRef<number | null>(null);
   const open = index !== null;
-  const item = open ? items[index] : null;
+  const item = open ? (items[index] ?? null) : null;
   const go = (d: number) => {
     if (index === null) return;
     onIndex((index + d + items.length) % items.length);

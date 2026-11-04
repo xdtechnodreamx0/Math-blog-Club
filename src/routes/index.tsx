@@ -31,7 +31,7 @@ const TOUR = [
 
 function Index() {
   const { setOpen } = useHelper();
-  const lab = PHOTOS[0];
+  const lab = PHOTOS[0]!;
   return (
     <>
       <section className="relative overflow-hidden bg-hero">

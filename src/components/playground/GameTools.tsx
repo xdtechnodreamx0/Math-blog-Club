@@ -155,7 +155,7 @@ const TIME = 5;
 
 type Round = { action: ActionId; aiSays: boolean };
 function newRound(): Round {
-  return { action: ACTIONS[Math.floor(Math.random() * ACTIONS.length)].id, aiSays: Math.random() < 0.7 };
+  return { action: (ACTIONS[Math.floor(Math.random() * ACTIONS.length)] ?? ACTIONS[0]).id, aiSays: Math.random() < 0.7 };
 }
 
 export function AISays() {
@@ -213,7 +213,7 @@ export function AISays() {
     setState("play");
   };
 
-  const action = ACTIONS.find((a) => a.id === round.action)!;
+  const action = ACTIONS.find((a) => a.id === round.action) ?? ACTIONS[0];
   const say = `${round.aiSays ? "AI says " : ""}${action.label.toLowerCase()}!`;
 
   return (
