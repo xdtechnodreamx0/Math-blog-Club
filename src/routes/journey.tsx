@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpen, Check, ChevronDown, Lightbulb, Package } from "lucide-react";
-import { DAYS, TAGS, type Day, type DayTag } from "@/lib/club-data";
+import { ACHIEVEMENTS, DAYS, TAGS, type Day, type DayTag } from "@/lib/club-data";
 import { pageMeta } from "@/lib/seo";
 import { useLocalState } from "@/lib/local-store";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { clubContentQuery } from "@/lib/club-content";
+import { mergeDays, type MergedDay } from "@/lib/club-merge";
 import { PageHeader, Reveal, Section } from "@/components/club/Bits";
 import { FUN } from "@/components/club/Art";
 import { Progress } from "@/components/ui/progress";
@@ -11,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/journey")({
   head: () => pageMeta("The 12-day journey", "Day by day: websites, AI, paper blueprints, prompts, Lovable, testing and the big Website Showcase."),
+  loader: ({ context }) => context.queryClient.ensureQueryData(clubContentQuery),
   component: Journey,
 });
 
@@ -27,10 +31,14 @@ const FILTERS: { id: "all" | DayTag; label: string }[] = [
 function Journey() {
   const [filter, setFilter] = useState<"all" | DayTag>("all");
   const [read, setRead] = useLocalState<number[]>("days_read", []);
-  const days = DAYS.filter((d) => filter === "all" || (d.tag === filter && !d.placeholder));
+  const { data } = useSuspenseQuery(clubContentQuery);
+  const allDays = mergeDays(DAYS, data.dayNotes);
+  const days = allDays.filter((d) => filter === "all" || (d.tag === filter && !d.placeholder));
   const toggle = (n: number) => setRead((r) => (r.includes(n) ? r.filter((x) => x !== n) : [...r, n]));
-  const realDays = DAYS.filter((d) => !d.placeholder).length;
-  const readCount = read.filter((n) => DAYS.some((d) => d.n === n && !d.placeholder)).length;
+  const showBanner = filter === "all";
+  const bannerAfter = days.findIndex((d) => d.n === 3) + 1;
+  const realDays = allDays.filter((d) => !d.placeholder).length;
+  const readCount = read.filter((n) => allDays.some((d) => d.n === n && !d.placeholder)).length;
 
   return (
     <>
@@ -52,7 +60,7 @@ function Journey() {
                   aria-pressed={filter === f.id}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    "min-h-10 rounded-full border px-4 text-sm font-bold transition",
+                    "min-h-11 rounded-full border px-4 text-sm font-bold transition",
                     filter === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
                   )}
                 >
@@ -70,10 +78,13 @@ function Journey() {
           </div>
 
           <ol className="relative space-y-8 md:grid md:grid-cols-2 md:gap-x-24 md:gap-y-8 md:space-y-0 before:absolute before:bottom-0 before:left-5 before:top-0 before:w-1 before:rounded-full before:bg-brand before:opacity-30 md:before:left-1/2 md:before:-translate-x-1/2">
-            {days.map((d, i) => (
+            {days.map((d, i) => {
+              const banner = showBanner && d.n === 3;
+              const offset = showBanner && i >= bannerAfter ? 2 : 0;
+              return [
               <li
                 key={d.n}
-                style={{ "--row": `${i + 1} / span 2` } as React.CSSProperties}
+                style={{ "--row": `${i + 1 + offset} / span 2` } as React.CSSProperties}
                 className={cn("relative pl-14 md:pl-0 md:[grid-row:var(--row)]", i % 2 === 0 ? "md:col-start-1" : "md:col-start-2")}
               >
                 <span
@@ -89,8 +100,20 @@ function Journey() {
                 <Reveal>
                   <DayCard day={d} read={read.includes(d.n)} onToggle={() => toggle(d.n)} />
                 </Reveal>
-              </li>
-            ))}
+              </li>,
+              banner && (
+                <li
+                  key="achievements"
+                  style={{ "--row": `${i + 3} / span 1` } as React.CSSProperties}
+                  className="relative z-10 md:col-span-2 md:[grid-row:var(--row)]"
+                >
+                  <Reveal>
+                    <AchievementBanner />
+                  </Reveal>
+                </li>
+              ),
+              ];
+            })}
           </ol>
         </div>
       </Section>
@@ -98,7 +121,25 @@ function Journey() {
   );
 }
 
-function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: () => void }) {
+function AchievementBanner() {
+  return (
+    <section aria-labelledby="achievements-title" className="rounded-3xl border-2 border-fun-amber bg-fun-amber-soft p-6 text-center shadow-lift">
+      <h2 id="achievements-title" className="text-2xl font-bold text-fun-amber-ink">
+        <span aria-hidden="true">🏅</span> Club achievement
+      </h2>
+      <p className="mt-1 font-semibold">By the end of the first three days, students will…</p>
+      <ul className="mt-4 flex flex-wrap justify-center gap-2">
+        {ACHIEVEMENTS.map((a) => (
+          <li key={a.text} className="rounded-full bg-card px-4 py-2 text-sm font-bold">
+            <span aria-hidden="true">{a.emoji}</span> {a.text}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function DayCard({ day, read, onToggle }: { day: MergedDay; read: boolean; onToggle: () => void }) {
   const tag = TAGS[day.tag];
   const c = FUN[tag.color];
   if (day.placeholder) {
@@ -125,9 +166,11 @@ function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: (
         <h2 id={`day-${day.n}`} className="mt-2 text-2xl font-bold">
           {day.title}
         </h2>
-        <p className="mt-2 rounded-xl bg-muted px-4 py-2 text-[0.98rem]">
-          <strong>🎯 Goal:</strong> {day.objective}
-        </p>
+        {day.objective && (
+          <p className="mt-2 rounded-xl bg-muted px-4 py-2 text-[0.98rem]">
+            <strong>🎯 Goal:</strong> {day.objective}
+          </p>
+        )}
         <h3 className="mt-4 font-sans text-sm font-extrabold uppercase tracking-wide text-muted-foreground">What we did</h3>
         <ul className="mt-2 space-y-1.5">
           {day.did.map((x) => (
@@ -137,6 +180,16 @@ function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: (
             </li>
           ))}
         </ul>
+        {day.teacherNotes && day.teacherNotes.length > 0 && (
+          <div className="mt-4 rounded-xl bg-fun-amber-soft px-4 py-3 text-fun-amber-ink">
+            <p className="font-bold">📝 Notes from our teacher</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {day.teacherNotes.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="mt-4 space-y-2">
           {day.materials && (
@@ -153,6 +206,18 @@ function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: (
           {day.homework && (
             <Fold icon={<BookOpen className="h-4 w-4" />} label="Homework">
               <p>{day.homework}</p>
+            </Fold>
+          )}
+          {day.learn && (
+            <Fold icon={<span aria-hidden="true">🧠</span>} label="What we learned">
+              <dl className="space-y-3">
+                {day.learn.map((x) => (
+                  <div key={x.q}>
+                    <dt className="font-bold">{x.q}</dt>
+                    <dd className="text-muted-foreground">{x.a}</dd>
+                  </div>
+                ))}
+              </dl>
             </Fold>
           )}
           {day.quiz && (

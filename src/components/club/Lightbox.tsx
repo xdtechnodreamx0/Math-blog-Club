@@ -118,7 +118,7 @@ export function PolaroidPhoto({
           height={photo.height}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
-          className="aspect-square w-full object-cover transition duration-500 hover:scale-105"
+          className={`aspect-square w-full transition duration-500 hover:scale-105 ${photo.height > photo.width * 1.2 ? "object-contain" : "object-cover"}`}
           onError={(e) => {
             const img = e.currentTarget;
             img.style.display = "none";

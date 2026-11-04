@@ -12,9 +12,9 @@ export const FORMULA: { id: FormulaPart; label: string; emoji: string; tip: stri
 ];
 
 const WORDS: Record<FormulaPart, string[]> = {
-  topic: ["math", "club", "school", "zoo", "animal", "animals", "book", "hobby", "earth", "planet", "space", "science", "story", "timetable", "about", "birthday", "sports", "football", "cricket", "food", "nature", "class", "dragon", "princess", "robot", "garden"],
+  topic: ["math", "club", "school", "zoo", "animal", "animals", "book", "hobby", "earth", "planet", "space", "science", "story", "timetable", "birthday", "sports", "football", "cricket", "food", "nature", "class", "dragon", "princess", "robot", "garden"],
   audience: ["student", "students", "kid", "kids", "children", "child", "parent", "parents", "teacher", "teachers", "friend", "friends", "family", "class", "grade", "everyone", "people", "readers", "year"],
-  colours: ["blue", "red", "green", "yellow", "orange", "purple", "pink", "white", "black", "colour", "colours", "color", "colors", "bright", "light", "dark", "rainbow", "gold"],
+  colours: ["blue", "red", "green", "yellow", "orange", "purple", "pink", "white", "black", "brown", "grey", "gray", "bright", "light", "dark", "rainbow", "gold"],
   pages: ["home", "about", "gallery", "contact", "page", "pages", "section", "sections", "monday", "tuesday", "subjects", "chapters", "beginning", "end", "lines", "paragraph", "paragraphs"],
   style: ["modern", "playful", "minimal", "simple", "fun", "friendly", "funny", "colourful", "colorful", "clean", "cute", "cool", "neat", "easy", "exciting", "happy", "short", "clear", "style"],
   features: ["button", "buttons", "picture", "pictures", "image", "images", "slider", "form", "mobile", "video", "table", "list", "example", "examples", "facts", "drawing", "drawings", "photos", "game", "games", "time", "times", "characters", "title", "icons", "emoji"],
@@ -28,7 +28,8 @@ export function scorePrompt(text: string): { found: FormulaPart[]; missing: Form
       .split(/\s+/)
       .filter(Boolean),
   );
-  const hasNumber = /\d/.test(text);
+  // A number counts as a detail only when it counts something, like "5 lines" or "3 options" (not "4th-grade").
+  const hasNumber = /\b\d+\s+[a-z]/i.test(text);
   const found: FormulaPart[] = [];
   for (const part of FORMULA) {
     const hit = WORDS[part.id].some((w) => words.has(w)) || (part.id === "features" && hasNumber);

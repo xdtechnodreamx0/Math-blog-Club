@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as JourneyRouteImport } from './routes/journey'
 import { Route as PhotosRouteImport } from './routes/photos'
@@ -18,15 +20,26 @@ import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as RosterRouteImport } from './routes/roster'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WorksheetsRouteImport } from './routes/worksheets'
+import { Route as AuthenticatedMeRouteImport } from './routes/_authenticated/me'
+import { Route as AuthenticatedTeacherRouteImport } from './routes/_authenticated/teacher'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AwardsRoute = AwardsRouteImport.update({
@@ -64,10 +77,21 @@ const WorksheetsRoute = WorksheetsRouteImport.update({
   path: '/worksheets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMeRoute = AuthenticatedMeRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTeacherRoute = AuthenticatedTeacherRouteImport.update({
+  id: '/teacher',
+  path: '/teacher',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
   '/photos': typeof PhotosRoute
@@ -75,10 +99,13 @@ export interface FileRoutesByFullPath {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/me': typeof AuthenticatedMeRoute
+  '/teacher': typeof AuthenticatedTeacherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
   '/photos': typeof PhotosRoute
@@ -86,11 +113,15 @@ export interface FileRoutesByTo {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/me': typeof AuthenticatedMeRoute
+  '/teacher': typeof AuthenticatedTeacherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
   '/photos': typeof PhotosRoute
@@ -98,12 +129,15 @@ export interface FileRoutesById {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/_authenticated/me': typeof AuthenticatedMeRoute
+  '/_authenticated/teacher': typeof AuthenticatedTeacherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/auth'
     | '/awards'
     | '/journey'
     | '/photos'
@@ -111,10 +145,13 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/me'
+    | '/teacher'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/awards'
     | '/journey'
     | '/photos'
@@ -122,10 +159,14 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/me'
+    | '/teacher'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
+    | '/auth'
     | '/awards'
     | '/journey'
     | '/photos'
@@ -133,11 +174,15 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/_authenticated/me'
+    | '/_authenticated/teacher'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
   AwardsRoute: typeof AwardsRoute
   JourneyRoute: typeof JourneyRoute
   PhotosRoute: typeof PhotosRoute
@@ -156,11 +201,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/awards': {
@@ -212,12 +271,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/me': {
+      id: '/_authenticated/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof AuthenticatedMeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher': {
+      id: '/_authenticated/teacher'
+      path: '/teacher'
+      fullPath: '/teacher'
+      preLoaderRoute: typeof AuthenticatedTeacherRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedMeRoute: typeof AuthenticatedMeRoute
+  AuthenticatedTeacherRoute: typeof AuthenticatedTeacherRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedMeRoute: AuthenticatedMeRoute,
+  AuthenticatedTeacherRoute: AuthenticatedTeacherRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
   AwardsRoute: AwardsRoute,
   JourneyRoute: JourneyRoute,
   PhotosRoute: PhotosRoute,

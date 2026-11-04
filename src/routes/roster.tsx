@@ -1,27 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { CONFIG, ROSTER, displayName, filterRoster } from "@/lib/club-data";
+import { clubContentQuery } from "@/lib/club-content";
 import { pageMeta } from "@/lib/seo";
 import { PageHeader, Reveal, Section } from "@/components/club/Bits";
 import { FUN, FUN_ORDER } from "@/components/club/Art";
 
 export const Route = createFileRoute("/roster")({
-  head: () => pageMeta("Meet the 25 explorers", "The full roster of Class 4C explorers in the Math Blog Club, with a quick name search."),
+  head: () => pageMeta("Meet the explorers", "The full roster of Class 4C explorers in the Math Blog Club, with a quick name search."),
+  loader: ({ context }) => context.queryClient.ensureQueryData(clubContentQuery),
   component: Roster,
 });
 
 function Roster() {
   const [q, setQ] = useState("");
-  const list = useMemo(() => ROSTER.map((name, i) => ({ name, i })), []);
+  const { data } = useSuspenseQuery(clubContentQuery);
+  const names = useMemo(() => (data.roster && data.roster.length > 0 ? data.roster.map((r) => r.name) : ROSTER), [data.roster]);
+  const list = useMemo(() => names.map((name, i) => ({ name, i })), [names]);
   const shown = useMemo(() => {
-    const keep = new Set(filterRoster(ROSTER, q));
+    const keep = new Set(filterRoster(names, q));
     return list.filter((x) => keep.has(x.name));
-  }, [q, list]);
+  }, [q, list, names]);
 
   return (
     <>
-      <PageHeader eyebrow="🧒 Roster" emoji="⭐" title={`Meet the ${ROSTER.length} Explorers`} intro={`Every explorer of ${CONFIG.classLabel} (${CONFIG.classCode}).`} />
+      <PageHeader eyebrow="🧒 Roster" emoji="⭐" title={`Meet the ${names.length} Explorers`} intro={`Every explorer of ${CONFIG.classLabel} (${CONFIG.classCode}).`} />
       <Section>
         <div className="mx-auto max-w-6xl">
           <div className="card-fun flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
@@ -50,7 +55,7 @@ function Roster() {
               )}
             </div>
             <p aria-live="polite" className="text-center font-bold text-muted-foreground sm:text-right">
-              Showing {shown.length} of {ROSTER.length}
+              Showing {shown.length} of {names.length}
             </p>
           </div>
 

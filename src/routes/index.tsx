@@ -63,7 +63,7 @@ function Index() {
                   Start the Journey <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="soft">
+              <Button asChild size="lg" variant="outline">
                 <Link to="/team">Meet the Club</Link>
               </Button>
             </div>
@@ -71,9 +71,9 @@ function Index() {
           <Reveal delay={150} className="relative flex flex-1 items-center justify-center">
             <figure className="polaroid relative w-64 sm:w-80" style={{ "--tilt": "4deg" } as React.CSSProperties}>
               <span className="tape" aria-hidden="true" />
-              <img src={lab.src} alt={lab.alt} width={lab.width} height={lab.height} className="aspect-square w-full rounded-sm object-cover" />
+              <img src={lab.src} alt={lab.alt} width={lab.width} height={lab.height} decoding="async" className="aspect-square w-full rounded-sm object-cover" />
               <figcaption className="absolute bottom-2 left-0 right-0 text-center font-display text-lg font-semibold">
-                💻 {lab.caption}
+                <span aria-hidden="true">💻</span> {lab.caption}
               </figcaption>
             </figure>
             <PixelRobot waving className="animate-float absolute -bottom-10 -left-4 h-36 w-36 drop-shadow-xl sm:-left-16 sm:h-44 sm:w-44" />

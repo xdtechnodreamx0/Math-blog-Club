@@ -113,6 +113,7 @@ export type Day = {
   homework?: string;
   fact?: string;
   quiz?: { q: string; options: string[]; answer: number };
+  learn?: { q: string; a: string }[];
 };
 
 export const DAYS: Day[] = [
@@ -143,7 +144,7 @@ export const DAYS: Day[] = [
       "Learned that AI is a smart computer helper that follows our instructions.",
       "Saw that we tell AI the topic, colours, pictures and pages.",
       "Watched the teacher show AI creating a simple website.",
-      "Drew “Build Your Dream Website” on paper shaped like a computer screen.",
+      "Drew “Build Your Dream Website” on paper shaped like a computer screen, with a website name, logo, pictures, buttons and our favourite colours.",
       "Presented our dream website in one minute.",
       "Played “AI Says!” — like Simon Says, but we draw the instruction!",
     ],
@@ -190,16 +191,24 @@ export const DAYS: Day[] = [
     tag: "prompt",
     objective: "Understand what a prompt is.",
     did: [
-      "Learned that a prompt is the instruction or question we give to an AI.",
+      "Learned that a prompt is “the instruction or question we give to an AI to tell it what we want it to do.” Example: “Write a story about a brave girl.”",
       "Learned the Prompt Formula: Topic + Audience + Colours + Pages + Style + Features.",
       "Compared weak and strong prompts with the teacher.",
       "Did a 5-minute reading activity and a prompt card activity.",
-      "Played the “Prompt Builder Challenge” in pairs to write one complete website prompt.",
+      "Played the “Prompt Builder Challenge”: in pairs, we arranged prompt cards and wrote one complete website prompt.",
       "Asked questions and solved doubts together.",
     ],
     materials: ["Prompt Builder cards", "Prompt worksheet", "Notebook", "Pencil", "Whiteboard and marker"],
     homework: "Write two website prompts using the Prompt Formula.",
     fact: "A clear prompt gives better, more accurate and more useful results.",
+    learn: [
+      { q: "What is a prompt?", a: "The instruction or question we give to an AI to tell it what we want it to do. Example: “Write a story about a brave girl.”" },
+      { q: "Why is a prompt important?", a: "It helps AI understand exactly what we want. A clear prompt gives better, more accurate and more useful results." },
+      { q: "What are the elements of a good prompt?", a: "Clear instructions · context · specific details · desired format or style." },
+      { q: "How do we write a good prompt?", a: "Give clear instructions · add all important details · explain what you want the AI to create · mention design, features and style · specify the desired output." },
+      { q: "How do we write a professional prompt?", a: "Be clear and specific · give complete and important details · organise your instructions · mention the required format or style · clearly state the expected result." },
+      { q: "Weak prompt or strong prompt?", a: "A weak prompt has unclear instructions, few details and no context, so it gives a general result. A strong prompt has clear instructions, specific details and proper context, so it gives an accurate and useful result." },
+    ],
     quiz: { q: "Which is part of the Prompt Formula?", options: ["Audience", "Lunchbox", "Shoes"], answer: 0 },
   },
   {
@@ -447,3 +456,15 @@ export const PROMPT_TIPS = [
 ];
 
 export const TEST_CHECKLIST = ["Pages", "Buttons", "Colours", "Pictures", "Easy to understand"];
+
+/* ---------- Teacher planning notes (from the club PDF, shown only on the teacher page) ---------- */
+
+export const TEACHER_PLANNING = {
+  perDay: [
+    { day: 1, note: "Live worksheet (ppt)" },
+    { day: 2, note: "Colour paper" },
+    { day: 3, note: "Printout websites and accessories" },
+    { day: 4, note: "Online activity and how to make websites" },
+  ],
+  thingsRequired: ["Making groups", "Online worksheet", "Booklet", "Attendance sheet", "Making parts", "Badges", "Laptops", "Multimedia"],
+};

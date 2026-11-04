@@ -151,7 +151,10 @@ const ACTIONS = [
 ] as const;
 type ActionId = (typeof ACTIONS)[number]["id"];
 const ROUNDS = 10;
-const TIME = 5;
+const SPEEDS = [
+  { id: "relaxed", label: "🐢 Relaxed", seconds: 10 },
+  { id: "quick", label: "🐇 Quick", seconds: 5 },
+] as const;
 
 type Round = { action: ActionId; aiSays: boolean };
 function newRound(): Round {
@@ -163,15 +166,20 @@ export function AISays() {
   const [round, setRound] = useState<Round>(newRound);
   const [n, setN] = useState(0);
   const [score, setScore] = useState(0);
-  const [left, setLeft] = useState(TIME);
+  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]["id"]>("relaxed");
+  const TIME = (SPEEDS.find((x) => x.id === speed) ?? SPEEDS[0]).seconds;
+  const [left, setLeft] = useState<number>(SPEEDS[0].seconds);
   const [feedback, setFeedback] = useState("");
   const locked = useRef(false);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const pending = useRef<(() => void) | null>(null);
 
   const next = (gained: boolean, msg: string) => {
     locked.current = true;
     if (gained) setScore((s) => s + 1);
     setFeedback(msg);
-    window.setTimeout(() => {
+    const advance = () => {
       locked.current = false;
       if (n + 1 >= ROUNDS) {
         setState("done");
@@ -181,6 +189,11 @@ export function AISays() {
       setRound(newRound());
       setLeft(TIME);
       setFeedback("");
+    };
+    // If the game is paused while feedback shows, wait until Resume.
+    window.setTimeout(() => {
+      if (stateRef.current === "pause") pending.current = advance;
+      else advance();
     }, 1200);
   };
 
@@ -210,7 +223,16 @@ export function AISays() {
     setLeft(TIME);
     setFeedback("");
     locked.current = false;
+    pending.current = null;
     setState("play");
+  };
+
+  const togglePause = () => {
+    if (state === "play") return setState("pause");
+    setState("play");
+    const go = pending.current;
+    pending.current = null;
+    go?.();
   };
 
   const action = ACTIONS.find((a) => a.id === round.action) ?? ACTIONS[0];
@@ -221,6 +243,19 @@ export function AISays() {
       {state === "idle" && (
         <div className="space-y-4">
           <p className="text-lg">Like Simon Says! Tap the matching button <strong>only</strong> when the instruction starts with “AI says”. If it doesn't — don't tap!</p>
+          <div role="group" aria-label="Game speed" className="flex justify-center gap-2">
+            {SPEEDS.map((x) => (
+              <button
+                key={x.id}
+                type="button"
+                aria-pressed={speed === x.id}
+                onClick={() => setSpeed(x.id)}
+                className={`min-h-11 rounded-full border-2 px-4 font-bold ${speed === x.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
+              >
+                {x.label} · {x.seconds}s
+              </button>
+            ))}
+          </div>
           <Button variant="hero" size="lg" onClick={start}>
             <Play /> Start game
           </Button>
@@ -234,7 +269,7 @@ export function AISays() {
               Round {n + 1} / {ROUNDS}
             </span>
             <span>⭐ {score}</span>
-            <Button variant="ghost" size="sm" onClick={() => setState(state === "play" ? "pause" : "play")}>
+            <Button variant="ghost" size="sm" onClick={togglePause}>
               {state === "play" ? (
                 <>
                   <Pause /> Pause

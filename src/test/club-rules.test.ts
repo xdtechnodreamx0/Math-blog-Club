@@ -59,3 +59,19 @@ describe("Prompt Doctor", () => {
     ).toBe(6);
   });
 });
+
+describe("content from the club notes", () => {
+  it("Day 5 teaches the full prompt definition with its example", () => {
+    const day5 = DAYS.find((d) => d.n === 5);
+    expect(day5?.learn?.[0]?.a).toContain("The instruction or question we give to an AI to tell it what we want it to do.");
+    expect(day5?.learn?.[0]?.a).toContain("Write a story about a brave girl.");
+  });
+  it("Day 2 lists what we drew: name, logo, pictures, buttons, favourite colours", () => {
+    const text = DAYS.find((d) => d.n === 2)?.did.join(" ") ?? "";
+    for (const w of ["website name", "logo", "pictures", "buttons", "favourite colours"]) expect(text).toContain(w);
+  });
+  it("a grade number alone doesn't count as a feature", () => {
+    expect(scorePrompt("A website for a 4th-grade class").found).not.toContain("features");
+    expect(scorePrompt("Write 5 lines about space").found).toContain("features");
+  });
+});
