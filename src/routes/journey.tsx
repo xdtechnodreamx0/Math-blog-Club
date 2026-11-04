@@ -58,7 +58,7 @@ function Journey() {
                   aria-pressed={filter === f.id}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    "min-h-10 rounded-full border px-4 text-sm font-bold transition",
+                    "min-h-11 rounded-full border px-4 text-sm font-bold transition",
                     filter === f.id ? "border-primary bg-primary text-primary-foreground" : "bg-card hover:bg-muted",
                   )}
                 >
