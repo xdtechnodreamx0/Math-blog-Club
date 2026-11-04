@@ -63,14 +63,14 @@ export function AccountsManager() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return toast.error("Please add the person's name.");
-    if (!isValidUsername(username)) return toast.error("Usernames need 3–24 letters or numbers (dots and dashes are fine).");
-    if (!isValidPassword(password)) return toast.error(`Passwords need at least ${MIN_PASSWORD} characters.`);
+    if (!name.trim()) return void toast.error("Please add the person's name.");
+    if (!isValidUsername(username)) return void toast.error("Usernames need 3–24 letters or numbers (dots and dashes are fine).");
+    if (!isValidPassword(password)) return void toast.error(`Passwords need at least ${MIN_PASSWORD} characters.`);
     create.mutate();
   };
 
   const reset = async (id: string) => {
-    if (!isValidPassword(newPw)) return toast.error(`Passwords need at least ${MIN_PASSWORD} characters.`);
+    if (!isValidPassword(newPw)) return void toast.error(`Passwords need at least ${MIN_PASSWORD} characters.`);
     try {
       await resetFn({ data: { userId: id, password: newPw } });
       toast.success("New password set");
@@ -209,15 +209,15 @@ export function StaffNotes() {
     e.preventDefault();
     const text = body.trim();
     if (!text) return;
-    const { error } = await supabase.from("staff_notes").insert({ body: text, author_name: profile?.display_name ?? "Staff", author_id: userId ?? undefined });
-    if (error) return toast.error("Could not save the note.");
+    const { error } = await supabase.from("staff_notes").insert({ body: text, author_name: profile?.display_name ?? "Staff", ...(userId ? { author_id: userId } : {}) });
+    if (error) return void toast.error("Could not save the note.");
     setBody("");
     void qc.invalidateQueries({ queryKey: ["staff-notes"] });
   };
 
   const remove = async (id: string) => {
     const { error } = await supabase.from("staff_notes").delete().eq("id", id);
-    if (error) return toast.error("Could not remove the note.");
+    if (error) return void toast.error("Could not remove the note.");
     void qc.invalidateQueries({ queryKey: ["staff-notes"] });
   };
 

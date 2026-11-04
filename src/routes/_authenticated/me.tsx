@@ -43,9 +43,9 @@ function MyPage() {
   const save = async (e: FormEvent) => {
     e.preventDefault();
     const prompt = text.trim();
-    if (!prompt) return toast.error("Write a prompt first!");
-    const { error } = await supabase.from("student_prompts").insert({ prompt, stars: score.stars, user_id: auth.userId ?? undefined });
-    if (error) return toast.error("Could not save your prompt.");
+    if (!prompt) return void toast.error("Write a prompt first!");
+    const { error } = await supabase.from("student_prompts").insert({ prompt, stars: score.stars, ...(auth.userId ? { user_id: auth.userId } : {}) });
+    if (error) return void toast.error("Could not save your prompt.");
     toast.success("Saved to your notebook! ⭐");
     setText("");
     void qc.invalidateQueries({ queryKey: ["my-prompts"] });
@@ -53,7 +53,7 @@ function MyPage() {
 
   const remove = async (id: string) => {
     const { error } = await supabase.from("student_prompts").delete().eq("id", id);
-    if (error) return toast.error("Could not remove it.");
+    if (error) return void toast.error("Could not remove it.");
     void qc.invalidateQueries({ queryKey: ["my-prompts"] });
   };
 

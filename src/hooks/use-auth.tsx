@@ -66,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await queryClient.cancelQueries();
     queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "club-content" });
     await supabase.auth.signOut();
-    await router.navigate({ to: "/auth", replace: true });
+    await router.navigate({ to: "/auth", search: { redirect: undefined }, replace: true });
   }, [queryClient, router]);
 
   return <AuthContext.Provider value={{ ready, userId, profile, roles, signIn, signOut }}>{children}</AuthContext.Provider>;

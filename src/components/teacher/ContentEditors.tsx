@@ -46,13 +46,13 @@ export function DayNotesEditor() {
 
   const save = async (e: FormEvent) => {
     e.preventDefault();
-    if (!title.trim() || !notes.trim()) return toast.error("Please add a title and some notes.");
+    if (!title.trim() || !notes.trim()) return void toast.error("Please add a title and some notes.");
     setBusy(true);
     const { error } = await supabase
       .from("day_notes")
       .upsert({ day, title: title.trim(), notes: notes.trim(), updated_by: userId, updated_at: new Date().toISOString() });
     setBusy(false);
-    if (error) return toast.error("Could not save the notes.");
+    if (error) return void toast.error("Could not save the notes.");
     toast.success(`Day ${day} notes saved`);
     await refresh();
   };
@@ -60,7 +60,7 @@ export function DayNotesEditor() {
   const remove = async () => {
     if (!window.confirm(`Remove the notes for Day ${day}?`)) return;
     const { error } = await supabase.from("day_notes").delete().eq("day", day);
-    if (error) return toast.error("Could not remove the notes.");
+    if (error) return void toast.error("Could not remove the notes.");
     toast.success("Notes removed");
     await refresh();
   };
@@ -144,7 +144,7 @@ function AwardRow({ award, emoji, current }: { award: string; emoji: string; cur
     const { error } = winner
       ? await supabase.from("award_winners").upsert({ award, winner, updated_at: new Date().toISOString() })
       : await supabase.from("award_winners").delete().eq("award", award);
-    if (error) return toast.error("Could not save the winner.");
+    if (error) return void toast.error("Could not save the winner.");
     toast.success(winner ? `${award}: ${winner}` : `${award} cleared`);
     await refresh();
   };
@@ -197,10 +197,10 @@ export function PhotosEditor() {
 
   const upload = async (e: FormEvent) => {
     e.preventDefault();
-    if (!file) return toast.error("Please choose a photo.");
-    if (!PHOTO_TYPES.includes(file.type)) return toast.error("Please choose a JPG, PNG or WebP photo.");
-    if (file.size > 10 * 1024 * 1024) return toast.error("That photo is bigger than 10 MB.");
-    if (!caption.trim() || !alt.trim()) return toast.error("Please add a caption and a short description.");
+    if (!file) return void toast.error("Please choose a photo.");
+    if (!PHOTO_TYPES.includes(file.type)) return void toast.error("Please choose a JPG, PNG or WebP photo.");
+    if (file.size > 10 * 1024 * 1024) return void toast.error("That photo is bigger than 10 MB.");
+    if (!caption.trim() || !alt.trim()) return void toast.error("Please add a caption and a short description.");
     setBusy(true);
     const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const path = `${crypto.randomUUID()}.${ext}`;
@@ -208,13 +208,13 @@ export function PhotosEditor() {
     const up = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, { contentType: file.type });
     if (up.error) {
       setBusy(false);
-      return toast.error("Could not upload the photo.");
+      return void toast.error("Could not upload the photo.");
     }
     const { error } = await supabase.from("club_photos").insert({ path, caption: caption.trim(), alt: alt.trim(), ...size, uploaded_by: userId });
     setBusy(false);
     if (error) {
       await supabase.storage.from(PHOTO_BUCKET).remove([path]);
-      return toast.error("Could not save the photo.");
+      return void toast.error("Could not save the photo.");
     }
     toast.success("Photo added to the Photos page");
     setFile(null);
@@ -227,7 +227,7 @@ export function PhotosEditor() {
   const remove = async (id: string, path: string) => {
     if (!window.confirm("Remove this photo from the site?")) return;
     const { error } = await supabase.from("club_photos").delete().eq("id", id);
-    if (error) return toast.error("Could not remove the photo.");
+    if (error) return void toast.error("Could not remove the photo.");
     await supabase.storage.from(PHOTO_BUCKET).remove([path]);
     toast.success("Photo removed");
     await refresh();
@@ -292,7 +292,7 @@ export function RosterEditor() {
     const n = name.trim();
     if (!n) return;
     const { error } = await supabase.from("roster_members").insert({ name: n, sort_order: nextOrder });
-    if (error) return toast.error("Could not add the name.");
+    if (error) return void toast.error("Could not add the name.");
     setName("");
     toast.success(`${n} added to the roster`);
     await refresh();
@@ -302,7 +302,7 @@ export function RosterEditor() {
     const n = draft.trim();
     if (!n) return;
     const { error } = await supabase.from("roster_members").update({ name: n }).eq("id", id);
-    if (error) return toast.error("Could not change the name.");
+    if (error) return void toast.error("Could not change the name.");
     setEditing(null);
     await refresh();
   };
@@ -310,7 +310,7 @@ export function RosterEditor() {
   const remove = async (id: string, n: string) => {
     if (!window.confirm(`Remove ${n} from the roster?`)) return;
     const { error } = await supabase.from("roster_members").delete().eq("id", id);
-    if (error) return toast.error("Could not remove the name.");
+    if (error) return void toast.error("Could not remove the name.");
     toast.success(`${n} removed`);
     await refresh();
   };

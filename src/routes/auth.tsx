@@ -19,7 +19,7 @@ function safeRedirect(v: unknown): string | undefined {
 }
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (s: Record<string, unknown>) => ({ redirect: safeRedirect(s.redirect) }),
+  validateSearch: (s: Record<string, unknown>) => ({ redirect: safeRedirect(s["redirect"]) }),
   head: () => pageMeta("Sign in", "Club members sign in with their username: the teacher, mentors and Class 4C explorers."),
   component: AuthPage,
 });
