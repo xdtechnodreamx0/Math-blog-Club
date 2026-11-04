@@ -69,14 +69,18 @@ function Journey() {
             </div>
           </div>
 
-          <ol className="relative space-y-8 before:absolute before:bottom-0 before:left-5 before:top-0 before:w-1 before:rounded-full before:bg-brand before:opacity-30 md:before:left-1/2 md:before:-translate-x-1/2">
+          <ol className="relative space-y-8 md:grid md:grid-cols-2 md:gap-x-24 md:gap-y-8 md:space-y-0 before:absolute before:bottom-0 before:left-5 before:top-0 before:w-1 before:rounded-full before:bg-brand before:opacity-30 md:before:left-1/2 md:before:-translate-x-1/2">
             {days.map((d, i) => (
-              <li key={d.n} className={cn("relative pl-14 md:w-1/2 md:pl-0", i % 2 === 0 ? "md:pr-12" : "md:ml-auto md:pl-12")}>
+              <li
+                key={d.n}
+                style={{ "--row": `${i + 1} / span 2` } as React.CSSProperties}
+                className={cn("relative pl-14 md:pl-0 md:[grid-row:var(--row)]", i % 2 === 0 ? "md:col-start-1" : "md:col-start-2")}
+              >
                 <span
                   className={cn(
                     "absolute left-0 top-5 z-10 grid h-11 w-11 place-items-center rounded-full border-4 border-background font-display text-lg font-bold shadow",
                     read.includes(d.n) ? "bg-fun-green text-foreground" : "bg-primary text-primary-foreground",
-                    i % 2 === 0 ? "md:left-auto md:-right-[22px]" : "md:-left-[22px]",
+                    i % 2 === 0 ? "md:left-auto md:-right-[70px]" : "md:-left-[70px]",
                   )}
                   aria-hidden="true"
                 >
