@@ -208,6 +208,18 @@ function DayCard({ day, read, onToggle }: { day: MergedDay; read: boolean; onTog
               <p>{day.homework}</p>
             </Fold>
           )}
+          {day.learn && (
+            <Fold icon={<span aria-hidden="true">🧠</span>} label="What we learned">
+              <dl className="space-y-3">
+                {day.learn.map((x) => (
+                  <div key={x.q}>
+                    <dt className="font-bold">{x.q}</dt>
+                    <dd className="text-muted-foreground">{x.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Fold>
+          )}
           {day.quiz && (
             <Fold icon={<Lightbulb className="h-4 w-4" />} label="Fun fact & mini-quiz">
               <Quiz day={day} />
