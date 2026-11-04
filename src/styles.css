@@ -438,3 +438,15 @@
     transform: none;
   }
 }
+
+/* Image failed to load: show a soft gradient tile with an emoji */
+[data-fallback] {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  background-image: var(--gradient-hero);
+}
+[data-fallback]::after {
+  content: attr(data-fallback);
+  font-size: 4rem;
+}
