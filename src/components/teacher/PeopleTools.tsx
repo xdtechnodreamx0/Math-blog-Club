@@ -100,10 +100,7 @@ export function AccountsManager() {
           <Input
             id="ac-name"
             value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              if (!username) return;
-            }}
+            onChange={(e) => setName(e.target.value)}
             onBlur={() => {
               if (!username && name.trim()) setUsername(normalizeUsername(name.trim().split(/\s+/).slice(0, 2).join(".")).slice(0, 24));
             }}
