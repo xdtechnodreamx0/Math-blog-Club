@@ -106,7 +106,7 @@ function AuthPage() {
                       <span className="text-4xl" aria-hidden="true">
                         {ROLE_EMOJI[role]}
                       </span>
-                      <span className="font-display text-xl font-bold">I'm {role === "admin" ? "the Admin" : role === "teacher" ? "the Teacher" : `a ${ROLE_LABEL[role]}`}</span>
+                      <span className="font-display text-xl font-bold">I'm {role === "admin" ? "the Admin" : role === "teacher" ? "the Teacher" : role === "student" ? "an Explorer" : "a Mentor"}</span>
                       <span className="text-sm font-semibold opacity-90">{role === "student" ? "No password needed" : "Needs a password"}</span>
                     </button>
                   </li>
