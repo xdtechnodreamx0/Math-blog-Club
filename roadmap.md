@@ -5,6 +5,6 @@
 - [x] Sign-in with usernames (teacher, mentors, students); first-time teacher setup
 - [x] Teacher page: day notes, award winners, photo upload, roster, accounts, private notes
 - [x] Student "My page" with saved prompts
-- [ ] Re-check every file in the uploaded zip against the site so nothing is missed
+- [x] Re-check every file in the uploaded zip against the site (Day 2 + Day 5 content, achievement banner, planning notes, fixes)
 - [ ] Day 6 notes — waiting on the club's real notes (teacher can now add them)
 - [ ] Award winners — waiting on the real winners (teacher can now add them)
