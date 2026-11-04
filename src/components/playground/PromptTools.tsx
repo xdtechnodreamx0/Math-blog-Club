@@ -24,8 +24,9 @@ function listJoin(items: string[]) {
 
 export function buildPrompt(o: { topic: string; audience: string; colours: string; pages: string[]; style: string; features: string[] }) {
   const [c1 = "blue", c2 = "white"] = o.colours.split("/").map((c) => c.toLowerCase());
-  let s = `Create a ${o.style.toLowerCase()} website about ${o.topic === "My Hobby" ? "my hobby" : `a ${o.topic.toLowerCase()}`} for ${o.audience.toLowerCase()}. `;
-  s += `Use ${c1} and ${c2} colours. It should have ${listJoin(o.pages)} pages.`;
+  // Follows the Prompt Formula order: Topic + Audience + Colours + Pages + Style + Features.
+  let s = `Create a website about ${o.topic === "My Hobby" ? "my hobby" : `a ${o.topic.toLowerCase()}`} for ${o.audience.toLowerCase()}. `;
+  s += `Use ${c1} and ${c2} colours. It should have ${listJoin(o.pages)} pages. Make it look ${o.style.toLowerCase()}.`;
   if (o.features.length) s += ` Add ${listJoin(o.features.map((f) => f.toLowerCase()))}.`;
   return s;
 }
@@ -334,20 +335,23 @@ export function WeakStrong() {
           })}
         </ul>
         <p className="mt-3 text-center text-muted-foreground">
-          {strong ? "A strong prompt has clear instructions, specific details and proper context — easy for AI to understand!" : "A weak prompt has unclear instructions, few details and no context. It may confuse AI."}
+          {strong
+            ? "A strong prompt has clear instructions, specific details and proper context — easy for AI to understand, so we get an accurate and useful result!"
+            : "A weak prompt has unclear instructions, few details and no context. It may confuse AI and gives only a general result."}
         </p>
       </div>
 
       <div className="rounded-3xl border bg-card p-6">
         <h3 className="text-xl font-semibold">From our worksheet: good vs bad</h3>
-        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Prompt examples">
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose a prompt example">
           {PROMPT_PAIRS.map((x, i) => (
             <button
               key={x.task}
-              role="tab"
-              aria-selected={pair === i}
+              type="button"
+              aria-pressed={pair === i}
+              aria-label={`Example ${i + 1}: ${x.task}`}
               onClick={() => setPair(i)}
-              className={cn("min-h-10 rounded-full border px-3 text-sm font-bold", pair === i ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}
+              className={cn("min-h-11 min-w-11 rounded-full border px-3 text-sm font-bold", pair === i ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted")}
             >
               {x.emoji} {i + 1}
             </button>
