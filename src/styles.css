@@ -2,7 +2,7 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-mode="night"] *));
 
 /*
  * Math Blog Club design system.
@@ -160,9 +160,129 @@
   --shadow-glow: 0 0 0 4px oklch(0.546 0.215 262.9 / 0.12), 0 10px 30px -8px oklch(0.541 0.247 293 / 0.45);
 }
 
+/* ---------- Night mode ---------- */
+[data-mode="night"] {
+  color-scheme: dark;
+  --background: oklch(0.17 0.03 265);
+  --foreground: oklch(0.95 0.01 250);
+  --card: oklch(0.22 0.035 265);
+  --card-foreground: oklch(0.95 0.01 250);
+  --popover: oklch(0.22 0.035 265);
+  --popover-foreground: oklch(0.95 0.01 250);
+  --primary: oklch(0.7 0.16 262);
+  --primary-foreground: oklch(0.16 0.03 265);
+  --secondary: oklch(0.28 0.05 264);
+  --secondary-foreground: oklch(0.88 0.06 260);
+  --muted: oklch(0.26 0.03 265);
+  --muted-foreground: oklch(0.76 0.03 257);
+  --accent: oklch(0.3 0.06 85);
+  --accent-foreground: oklch(0.9 0.1 90);
+  --destructive: oklch(0.65 0.22 27);
+  --border: oklch(0.33 0.035 265);
+  --input: oklch(0.33 0.035 265);
+  --ring: oklch(0.7 0.16 262);
+  --sidebar: oklch(0.19 0.03 265);
+  --sidebar-foreground: oklch(0.95 0.01 250);
+  --sidebar-primary: oklch(0.7 0.16 262);
+  --sidebar-primary-foreground: oklch(0.16 0.03 265);
+  --sidebar-accent: oklch(0.28 0.05 264);
+  --sidebar-accent-foreground: oklch(0.9 0.06 260);
+  --sidebar-border: oklch(0.33 0.035 265);
+  --sidebar-ring: oklch(0.7 0.16 262);
+  --fun-blue: oklch(0.68 0.17 262);
+  --fun-blue-soft: oklch(0.3 0.07 262);
+  --fun-blue-ink: oklch(0.87 0.08 262);
+  --fun-amber-soft: oklch(0.32 0.06 80);
+  --fun-amber-ink: oklch(0.9 0.12 88);
+  --fun-purple: oklch(0.68 0.2 293);
+  --fun-purple-soft: oklch(0.3 0.08 293);
+  --fun-purple-ink: oklch(0.87 0.09 293);
+  --fun-green-soft: oklch(0.3 0.06 163);
+  --fun-green-ink: oklch(0.88 0.1 163);
+  --fun-pink-soft: oklch(0.3 0.07 354);
+  --fun-pink-ink: oklch(0.88 0.09 354);
+  --fun-teal-soft: oklch(0.3 0.05 182);
+  --fun-teal-ink: oklch(0.88 0.08 182);
+  --footer: oklch(0.13 0.03 265);
+  --glass: oklch(0.17 0.03 265 / 0.85);
+  --paper: oklch(0.27 0.02 260);
+  --tape: oklch(0.7 0.1 95 / 0.55);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -12px oklch(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.3), 0 20px 40px -16px oklch(0.7 0.16 262 / 0.35);
+}
+
+/* ---------- Party mode ---------- */
+[data-mode="party"] {
+  --background: oklch(0.985 0.018 330);
+  --primary: oklch(0.55 0.24 345);
+  --ring: oklch(0.55 0.24 345);
+  --secondary: oklch(0.95 0.04 345);
+  --secondary-foreground: oklch(0.45 0.2 345);
+  --sidebar: oklch(0.97 0.025 320);
+  --sidebar-accent: oklch(0.94 0.05 345);
+  --sidebar-accent-foreground: oklch(0.45 0.2 345);
+  --gradient-hero: linear-gradient(120deg, oklch(0.9 0.1 350), oklch(0.93 0.12 90), oklch(0.9 0.1 190), oklch(0.88 0.1 300), oklch(0.9 0.1 350));
+  --gradient-brand: linear-gradient(120deg, var(--fun-pink), var(--fun-purple), var(--fun-blue));
+  --glass: oklch(0.99 0.02 330 / 0.85);
+}
+[data-mode="party"] body {
+  background-image: radial-gradient(circle at 10% 20%, oklch(0.93 0.07 350 / 0.6), transparent 30%),
+    radial-gradient(circle at 90% 70%, oklch(0.94 0.08 90 / 0.6), transparent 30%),
+    radial-gradient(circle at 50% 100%, oklch(0.92 0.07 200 / 0.5), transparent 35%);
+  background-attachment: fixed;
+}
+[data-mode="party"] .bg-hero {
+  background-size: 300% 300%;
+  animation-duration: 6s;
+}
+
+/* ---------- Study mode: calm, still, bigger text ---------- */
+[data-mode="study"] {
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.25 0.02 60);
+  --card: oklch(0.99 0.008 85);
+  --card-foreground: oklch(0.25 0.02 60);
+  --popover: oklch(0.99 0.008 85);
+  --popover-foreground: oklch(0.25 0.02 60);
+  --primary: oklch(0.48 0.09 210);
+  --ring: oklch(0.48 0.09 210);
+  --secondary: oklch(0.95 0.02 210);
+  --secondary-foreground: oklch(0.4 0.08 210);
+  --muted: oklch(0.95 0.012 85);
+  --muted-foreground: oklch(0.44 0.02 60);
+  --border: oklch(0.9 0.015 85);
+  --input: oklch(0.9 0.015 85);
+  --sidebar: oklch(0.965 0.014 85);
+  --sidebar-accent: oklch(0.93 0.02 210);
+  --sidebar-accent-foreground: oklch(0.38 0.08 210);
+  --glass: oklch(0.975 0.012 85 / 0.92);
+  --gradient-hero: linear-gradient(180deg, oklch(0.955 0.02 85), oklch(0.975 0.012 85));
+  --gradient-brand: linear-gradient(120deg, oklch(0.48 0.09 210), oklch(0.45 0.08 250));
+}
+[data-mode="study"] body {
+  font-size: 1.1875rem;
+  line-height: 1.75;
+}
+[data-mode="study"] *,
+[data-mode="study"] *::before,
+[data-mode="study"] *::after {
+  animation: none !important;
+  transition-duration: 0.001ms !important;
+}
+[data-mode="study"] .reveal {
+  opacity: 1;
+  transform: none;
+}
+[data-mode="study"] .decor {
+  display: none !important;
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
   }
   html {
     scroll-behavior: smooth;
