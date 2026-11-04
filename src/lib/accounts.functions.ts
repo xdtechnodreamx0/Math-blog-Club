@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
@@ -189,9 +189,9 @@ export const staffSignIn = createServerFn({ method: "POST" })
 
 /* ---------------- Teacher and admin tools ---------------- */
 
-async function requirePower(supabase: { from: (t: "user_roles") => any }, userId: string, power: Power) {
+async function requirePower(supabase: SupabaseClient<Database>, userId: string, power: Power) {
   const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId);
-  const roles = ((data ?? []) as { role: ClubRole }[]).map((r) => r.role);
+  const roles = (data ?? []).map((r) => r.role as ClubRole);
   if (!can(roles, power)) throw new Error("You don't have permission to do that.");
   return roles;
 }
