@@ -16,6 +16,8 @@ import { SiteLayout } from "@/components/layout/SiteLayout";
 import { PixelRobot } from "@/components/club/Art";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Toaster } from "@/components/ui/sonner";
+import { ModeProvider } from "@/hooks/use-mode";
+import { MODE_BOOT_SCRIPT } from "@/lib/modes";
 
 function NotFoundComponent() {
   return (
@@ -30,7 +32,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
@@ -87,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Math Blog Club — Class 4C's AI Explorers learning journey at Aga Khan School, Garden, Karachi." },
       { name: "author", content: "Muhammad Salman" },
       { name: "robots", content: "noindex, nofollow" },
+      { name: "referrer", content: "strict-origin-when-cross-origin" },
       { name: "theme-color", content: "#2563EB" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -113,11 +116,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: MODE_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
+        <noscript>This site needs JavaScript to show the club pages.</noscript>
         {children}
         <Scripts />
       </body>
@@ -130,13 +135,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <SiteLayout>
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </SiteLayout>
-        <Toaster position="top-center" richColors />
-      </AuthProvider>
+      <ModeProvider>
+        <AuthProvider>
+          <SiteLayout>
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </SiteLayout>
+          <Toaster position="top-center" richColors />
+        </AuthProvider>
+      </ModeProvider>
     </QueryClientProvider>
   );
 }

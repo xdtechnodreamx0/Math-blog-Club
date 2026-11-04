@@ -32,6 +32,51 @@ export type Database = {
         }
         Relationships: []
       }
+      club_logins: {
+        Row: {
+          blocked_until: string | null
+          created_at: string
+          display_name: string
+          failed_attempts: number
+          id: string
+          kind: Database["public"]["Enums"]["app_role"]
+          password_hash: string | null
+          signed_in: boolean
+          signed_in_at: string | null
+          sort_order: number
+          user_id: string | null
+          username: string | null
+        }
+        Insert: {
+          blocked_until?: string | null
+          created_at?: string
+          display_name: string
+          failed_attempts?: number
+          id?: string
+          kind: Database["public"]["Enums"]["app_role"]
+          password_hash?: string | null
+          signed_in?: boolean
+          signed_in_at?: string | null
+          sort_order?: number
+          user_id?: string | null
+          username?: string | null
+        }
+        Update: {
+          blocked_until?: string | null
+          created_at?: string
+          display_name?: string
+          failed_attempts?: number
+          id?: string
+          kind?: Database["public"]["Enums"]["app_role"]
+          password_hash?: string | null
+          signed_in?: boolean
+          signed_in_at?: string | null
+          sort_order?: number
+          user_id?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
       club_photos: {
         Row: {
           alt: string
@@ -202,6 +247,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      check_login_password: {
+        Args: { _id: string; _password: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -209,10 +258,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_lead: { Args: { _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      my_login_active: { Args: never; Returns: boolean }
+      release_my_login: { Args: never; Returns: undefined }
+      set_login_password: {
+        Args: { _id: string; _password: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      app_role: "teacher" | "mentor" | "student"
+      app_role: "teacher" | "mentor" | "student" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -340,7 +396,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["teacher", "mentor", "student"],
+      app_role: ["teacher", "mentor", "student", "admin"],
     },
   },
 } as const

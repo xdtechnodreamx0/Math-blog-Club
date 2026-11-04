@@ -15,6 +15,20 @@
       "when": 1793817986301,
       "tag": "0001_club_photos_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793819971562,
+      "tag": "0002_add_admin_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793819997761,
+      "tag": "0003_club_logins_and_role_powers",
+      "breakpoints": true
     }
   ]
 }

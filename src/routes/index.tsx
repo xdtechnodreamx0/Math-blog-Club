@@ -39,7 +39,7 @@ function Index() {
           <span
             key={f.e}
             aria-hidden="true"
-            className={`animate-float pointer-events-none absolute text-4xl sm:text-5xl ${f.c}`}
+            className={`decor animate-float pointer-events-none absolute text-4xl sm:text-5xl ${f.c}`}
             style={{ animationDelay: f.d }}
           >
             {f.e}

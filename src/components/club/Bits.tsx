@@ -98,7 +98,7 @@ export function PageHeader({
   return (
     <header className="relative overflow-hidden bg-hero px-5 pb-14 pt-12 sm:px-10">
       {emoji && (
-        <span aria-hidden="true" className="animate-float absolute right-6 top-6 text-6xl opacity-80 sm:right-16 sm:text-7xl">
+        <span aria-hidden="true" className="decor animate-float absolute right-6 top-6 text-6xl opacity-80 sm:right-16 sm:text-7xl">
           {emoji}
         </span>
       )}

@@ -16,6 +16,7 @@ import { CONFIG, FOUNDER, MENTORS, TEACHER } from "@/lib/club-data";
 import { FounderBadge } from "@/components/club/Bits";
 import { FounderEmblem } from "@/components/club/Art";
 import { HelperProvider, useHelper } from "@/components/club/PixelHelper";
+import { ModeButtons, ModeSwitcher, PartyLayer } from "@/components/layout/ModeSwitcher";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -54,6 +55,7 @@ function Shell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <TopBar drawer={drawer} onBurger={() => setDrawer((d) => !d)} />
+      <PartyLayer />
 
       <aside className="fixed bottom-0 left-0 top-16 z-30 hidden w-[250px] flex-col border-r bg-sidebar lg:flex" aria-label="Sidebar">
         <SideNav />
@@ -104,7 +106,7 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
   return (
     <header className="glass-bar sticky top-0 z-40 h-16 border-b">
       <ScrollProgress />
-      <div className="flex h-full items-center gap-3 px-4 sm:px-6">
+      <div className="flex h-full items-center gap-2 px-3 sm:gap-3 sm:px-6">
         <button
           type="button"
           onClick={onBurger}
@@ -121,7 +123,7 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
           <span aria-hidden="true" className="text-2xl">
             🚀
           </span>
-          {CONFIG.brand}
+          <span className="max-[440px]:sr-only">{CONFIG.brand}</span>
         </Link>
         <span className="hidden h-6 w-px bg-border md:block" aria-hidden="true" />
         <span className="hidden text-sm font-semibold text-muted-foreground md:block">Aga Khan School · 4C</span>
@@ -143,9 +145,10 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
           <Link to="/team" aria-label="Meet founder Salman" className="hidden sm:block">
             <FounderBadge compact />
           </Link>
-          <Link to="/team" aria-label="Meet founder Salman" className="founder-ring grid h-10 w-10 place-items-center rounded-full bg-card sm:hidden">
+          <Link to="/team" aria-label="Meet founder Salman" className="founder-ring grid h-11 w-11 place-items-center rounded-full bg-card sm:hidden">
             <FounderEmblem className="h-7 w-7" />
           </Link>
+          <ModeSwitcher />
           <AccountButton />
         </div>
       </div>
@@ -160,21 +163,22 @@ function AccountButton() {
       <Link
         to="/auth"
         search={{ redirect: undefined }}
-        className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 sm:px-4"
+        className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 sm:px-4"
       >
         <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
       </Link>
     );
   }
   const staff = canEditContent(auth.roles);
-  const first = auth.profile?.display_name.split(" ")[0] ?? "Me";
+  const parts = auth.profile?.display_name.split(" ") ?? ["Me"];
+  const first = (/^(miss|mr|mrs|ms)\.?$/i.test(parts[0] ?? "") ? parts.slice(0, 2).join(" ") : parts[0]) || "Me";
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-primary bg-card px-3 text-sm font-bold text-foreground transition hover:bg-muted">
+      <DropdownMenuTrigger className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-primary bg-card px-3 text-sm font-bold text-foreground transition hover:bg-muted">
         <span className="grid h-7 w-7 place-items-center rounded-full bg-primary font-display text-primary-foreground" aria-hidden="true">
           {first[0]}
         </span>
-        <span className="max-w-24 truncate">{first}</span>
+        <span className="max-w-24 truncate max-[440px]:sr-only">{first}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
         <DropdownMenuLabel>{auth.profile?.display_name}</DropdownMenuLabel>
@@ -270,6 +274,8 @@ function SideNav({ onNavigate, id }: { onNavigate?: () => void; id?: string }) {
           </li>
         )}
       </ul>
+      <p className="mb-2 mt-5 px-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Site look</p>
+      <div className="mb-4 px-1"><ModeButtons /></div>
       <div className="mt-auto rounded-2xl bg-card p-4 text-sm text-muted-foreground shadow-sm">
         <p className="font-semibold text-foreground">
           {CONFIG.brand} · {CONFIG.year.replace(/\s/g, "")}
@@ -282,7 +288,7 @@ function SideNav({ onNavigate, id }: { onNavigate?: () => void; id?: string }) {
 
 function Footer() {
   return (
-    <footer className="mt-16 bg-footer text-footer-foreground">
+    <footer className="mt-16 bg-footer pb-[env(safe-area-inset-bottom)] text-footer-foreground">
       <div className="grid gap-10 px-6 py-12 sm:px-10 md:grid-cols-3">
         <div>
           <h2 className="mb-3 font-display text-lg font-semibold">Club Info</h2>
@@ -324,7 +330,7 @@ function Footer() {
       <div className="border-t border-footer-muted/20 px-6 py-5 text-center text-sm text-footer-muted sm:px-10">
         <p>Built with curiosity, paper, and prompts. © 2026.</p>
         <p className={cn("mt-1")}>
-          This is a school project. Visitors' data is not collected. Club members sign in with a username the teacher gives them — no email needed.
+          This is a school project. Visitors' data is not collected. Explorers sign in by picking their name and making a username — no email, no password.
         </p>
       </div>
     </footer>
