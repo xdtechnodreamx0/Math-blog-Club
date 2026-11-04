@@ -1,22 +1,28 @@
 // Account rules shared by the browser and the server. No network calls here.
 
-export type ClubRole = "teacher" | "mentor" | "student";
+export type ClubRole = "admin" | "teacher" | "mentor" | "student";
 
 export const ROLE_LABEL: Record<ClubRole, string> = {
+  admin: "Admin",
   teacher: "Teacher",
   mentor: "Mentor",
   student: "Explorer",
 };
 
 export const ROLE_EMOJI: Record<ClubRole, string> = {
+  admin: "🛡️",
   teacher: "🍎",
   mentor: "🧑‍🏫",
   student: "🧒",
 };
 
-// Children sign in with a username only, so every account uses a private,
-// made-up address that never receives email.
-const LOGIN_DOMAIN = "mathblogclub.local";
+/** How each kind of person signs in. */
+export const SIGN_IN_HOW: Record<ClubRole, string> = {
+  student: "Pick your name, then type your username. No password needed.",
+  mentor: "Pick your name, then type the mentor password.",
+  teacher: "Pick your name, then type the teacher password.",
+  admin: "Pick Admin, then type the admin password.",
+};
 
 export function normalizeUsername(raw: string): string {
   return raw.trim().toLowerCase().replace(/\s+/g, ".").replace(/[^a-z0-9._-]/g, "");
@@ -26,32 +32,43 @@ export function isValidUsername(raw: string): boolean {
   return /^[a-z0-9][a-z0-9._-]{2,23}$/.test(normalizeUsername(raw));
 }
 
-export function usernameToEmail(raw: string): string {
-  return `${normalizeUsername(raw)}@${LOGIN_DOMAIN}`;
-}
-
 export const MIN_PASSWORD = 6;
 
 export function isValidPassword(pw: string): boolean {
   return pw.length >= MIN_PASSWORD && pw.length <= 72;
 }
 
-/** Teacher and mentors can edit club content and open the teacher page. */
+/** What each role is allowed to do. Bigger roles can do everything smaller ones can. */
+export const POWERS = {
+  ownNotebook: ["student", "mentor", "teacher", "admin"],
+  teacherPage: ["mentor", "teacher", "admin"],
+  editDayNotes: ["mentor", "teacher", "admin"],
+  editPhotos: ["mentor", "teacher", "admin"],
+  seeNotebooks: ["mentor", "teacher", "admin"],
+  seePlanning: ["mentor", "teacher", "admin"],
+  editAwards: ["teacher", "admin"],
+  editRoster: ["teacher", "admin"],
+  seeSignIns: ["teacher", "admin"],
+  freeNames: ["teacher", "admin"],
+  resetUsernames: ["admin"],
+  changePasswords: ["admin"],
+  freeAllNames: ["admin"],
+} as const satisfies Record<string, readonly ClubRole[]>;
+
+export type Power = keyof typeof POWERS;
+
+export function can(roles: readonly ClubRole[], power: Power): boolean {
+  return roles.some((r) => (POWERS[power] as readonly ClubRole[]).includes(r));
+}
+
+/** Teacher, mentors and admin can edit club content and open the teacher page. */
 export function canEditContent(roles: readonly ClubRole[]): boolean {
-  return roles.includes("teacher") || roles.includes("mentor");
+  return can(roles, "teacherPage");
 }
-
-/** Only the teacher can create, reset or remove accounts. */
-export function canManageAccounts(roles: readonly ClubRole[]): boolean {
-  return roles.includes("teacher");
-}
-
-/** Which roles a teacher may hand out when creating an account. */
-export const CREATABLE_ROLES: ClubRole[] = ["student", "mentor"];
 
 export function mainRole(roles: readonly ClubRole[]): ClubRole | null {
-  if (roles.includes("teacher")) return "teacher";
-  if (roles.includes("mentor")) return "mentor";
-  if (roles.includes("student")) return "student";
+  for (const r of ["admin", "teacher", "mentor", "student"] as const) if (roles.includes(r)) return r;
   return null;
 }
+
+export const NAME_TAKEN_MESSAGE = "This name is already signed in. If it's you, ask your teacher to free your name.";
