@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { CONFIG, ROSTER, displayName } from "@/lib/club-data";
+import { CONFIG, ROSTER, displayName, filterRoster } from "@/lib/club-data";
 import { pageMeta } from "@/lib/seo";
 import { PageHeader, Reveal, Section } from "@/components/club/Bits";
 import { FUN, FUN_ORDER } from "@/components/club/Art";
@@ -10,15 +10,6 @@ export const Route = createFileRoute("/roster")({
   head: () => pageMeta("Meet the 25 explorers", "The full roster of Class 4C explorers in the Math Blog Club, with a quick name search."),
   component: Roster,
 });
-
-export function filterRoster(names: string[], query: string): string[] {
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return names;
-  return names.filter((n) => {
-    const lower = n.toLowerCase();
-    return words.every((w) => lower.includes(w));
-  });
-}
 
 function Roster() {
   const [q, setQ] = useState("");

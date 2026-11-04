@@ -75,6 +75,15 @@ export function displayName(full: string, mode = CONFIG.nameDisplay): string {
   return `${parts[0]} ${parts[parts.length - 1][0]}.`;
 }
 
+export function filterRoster(names: string[], query: string): string[] {
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return names;
+  return names.filter((n) => {
+    const lower = n.toLowerCase();
+    return words.every((w) => lower.includes(w));
+  });
+}
+
 export const STATS = [
   { value: ROSTER.length, label: "Explorers", emoji: "🧒" },
   { value: 4, label: "Mentors", emoji: "🧑‍🏫" },
