@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { BookOpen, Check, ChevronDown, Lightbulb, Package } from "lucide-react";
-import { DAYS, TAGS, type Day, type DayTag } from "@/lib/club-data";
+import { ACHIEVEMENTS, DAYS, TAGS, type Day, type DayTag } from "@/lib/club-data";
 import { pageMeta } from "@/lib/seo";
 import { useLocalState } from "@/lib/local-store";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -35,6 +35,8 @@ function Journey() {
   const allDays = mergeDays(DAYS, data.dayNotes);
   const days = allDays.filter((d) => filter === "all" || (d.tag === filter && !d.placeholder));
   const toggle = (n: number) => setRead((r) => (r.includes(n) ? r.filter((x) => x !== n) : [...r, n]));
+  const showBanner = filter === "all";
+  const bannerAfter = days.findIndex((d) => d.n === 3) + 1;
   const realDays = allDays.filter((d) => !d.placeholder).length;
   const readCount = read.filter((n) => allDays.some((d) => d.n === n && !d.placeholder)).length;
 
@@ -76,10 +78,13 @@ function Journey() {
           </div>
 
           <ol className="relative space-y-8 md:grid md:grid-cols-2 md:gap-x-24 md:gap-y-8 md:space-y-0 before:absolute before:bottom-0 before:left-5 before:top-0 before:w-1 before:rounded-full before:bg-brand before:opacity-30 md:before:left-1/2 md:before:-translate-x-1/2">
-            {days.map((d, i) => (
+            {days.map((d, i) => {
+              const banner = showBanner && d.n === 3;
+              const offset = showBanner && i >= bannerAfter ? 2 : 0;
+              return [
               <li
                 key={d.n}
-                style={{ "--row": `${i + 1} / span 2` } as React.CSSProperties}
+                style={{ "--row": `${i + 1 + offset} / span 2` } as React.CSSProperties}
                 className={cn("relative pl-14 md:pl-0 md:[grid-row:var(--row)]", i % 2 === 0 ? "md:col-start-1" : "md:col-start-2")}
               >
                 <span
@@ -95,12 +100,42 @@ function Journey() {
                 <Reveal>
                   <DayCard day={d} read={read.includes(d.n)} onToggle={() => toggle(d.n)} />
                 </Reveal>
-              </li>
-            ))}
+              </li>,
+              banner && (
+                <li
+                  key="achievements"
+                  style={{ "--row": `${i + 3} / span 1` } as React.CSSProperties}
+                  className="relative z-10 md:col-span-2 md:[grid-row:var(--row)]"
+                >
+                  <Reveal>
+                    <AchievementBanner />
+                  </Reveal>
+                </li>
+              ),
+              ];
+            })}
           </ol>
         </div>
       </Section>
     </>
+  );
+}
+
+function AchievementBanner() {
+  return (
+    <section aria-labelledby="achievements-title" className="rounded-3xl border-2 border-fun-amber bg-fun-amber-soft p-6 text-center shadow-lift">
+      <h2 id="achievements-title" className="text-2xl font-bold text-fun-amber-ink">
+        <span aria-hidden="true">🏅</span> Club achievement
+      </h2>
+      <p className="mt-1 font-semibold">By the end of the first three days, students will…</p>
+      <ul className="mt-4 flex flex-wrap justify-center gap-2">
+        {ACHIEVEMENTS.map((a) => (
+          <li key={a.text} className="rounded-full bg-card px-4 py-2 text-sm font-bold">
+            <span aria-hidden="true">{a.emoji}</span> {a.text}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
