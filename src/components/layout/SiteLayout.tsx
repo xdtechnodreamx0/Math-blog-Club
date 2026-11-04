@@ -1,6 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bot, FileText, Gamepad2, Home, Images, Info, Map, Trophy, Users, ArrowUp, Contact } from "lucide-react";
+import { Bot, FileText, Gamepad2, Home, Images, Info, Map, Trophy, Users, ArrowUp, Contact, LogIn, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/hooks/use-auth";
+import { canEditContent } from "@/lib/accounts";
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { CONFIG, FOUNDER, MENTORS, TEACHER } from "@/lib/club-data";
 import { FounderBadge } from "@/components/club/Bits";
@@ -129,18 +139,74 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
             Helper
           </button>
         </nav>
-        <div className="ml-auto xl:ml-4">
-          <Link to="/team" aria-label="Meet founder Salman">
+        <div className="ml-auto flex items-center gap-2 xl:ml-4">
+          <Link to="/team" aria-label="Meet founder Salman" className="hidden sm:block">
             <FounderBadge compact />
           </Link>
+          <AccountButton />
         </div>
       </div>
     </header>
   );
 }
 
+function AccountButton() {
+  const auth = useAuth();
+  if (!auth.ready || !auth.userId) {
+    return (
+      <Link
+        to="/auth"
+        search={{ redirect: undefined }}
+        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+      >
+        <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
+      </Link>
+    );
+  }
+  const staff = canEditContent(auth.roles);
+  const first = auth.profile?.display_name.split(" ")[0] ?? "Me";
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-primary bg-card px-3 text-sm font-bold text-foreground transition hover:bg-muted">
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-primary font-display text-primary-foreground" aria-hidden="true">
+          {first[0]}
+        </span>
+        <span className="max-w-24 truncate">{first}</span>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-52">
+        <DropdownMenuLabel>{auth.profile?.display_name}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {staff && (
+          <DropdownMenuItem asChild>
+            <Link to="/teacher">
+              <ShieldCheck className="h-4 w-4" /> Teacher page
+            </Link>
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem asChild>
+          <Link to="/me">
+            <UserRound className="h-4 w-4" /> My page
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => void auth.signOut()}>
+          <LogOut className="h-4 w-4" /> Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const { setOpen } = useHelper();
+  const auth = useAuth();
+  const staff = canEditContent(auth.roles);
+  const memberLinks = auth.userId
+    ? [
+        ...(staff ? [{ to: "/teacher" as const, label: "Teacher page", icon: ShieldCheck }] : []),
+        { to: "/me" as const, label: "My page", icon: UserRound },
+      ]
+    : [{ to: "/auth" as const, label: "Sign in", icon: LogIn }];
   return (
     <nav id="mobile-menu" aria-label="Main" className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-4">
       <ul className="space-y-1">
@@ -171,6 +237,35 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
             <span className="ml-auto rounded-full bg-fun-green-soft px-2 py-0.5 text-xs font-bold text-fun-green-ink">Pixel</span>
           </button>
         </li>
+      </ul>
+      <p className="mb-1 mt-5 px-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Club members</p>
+      <ul className="space-y-1">
+        {memberLinks.map(({ to, label, icon: Icon }) => (
+          <li key={to}>
+            <Link
+              to={to}
+              onClick={onNavigate}
+              className="group flex min-h-11 items-center gap-3 rounded-xl border-l-4 border-transparent px-3 py-2 font-semibold text-muted-foreground transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[status=active]:border-primary data-[status=active]:bg-sidebar-accent data-[status=active]:text-sidebar-accent-foreground"
+            >
+              <Icon className="h-5 w-5 transition group-hover:scale-110" aria-hidden="true" />
+              {label}
+            </Link>
+          </li>
+        ))}
+        {auth.userId && (
+          <li>
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate?.();
+                void auth.signOut();
+              }}
+              className="group flex min-h-11 w-full items-center gap-3 rounded-xl border-l-4 border-transparent px-3 py-2 font-semibold text-muted-foreground transition hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+            >
+              <LogOut className="h-5 w-5" aria-hidden="true" /> Sign out
+            </button>
+          </li>
+        )}
       </ul>
       <div className="mt-auto rounded-2xl bg-card p-4 text-sm text-muted-foreground shadow-sm">
         <p className="font-semibold text-foreground">
@@ -225,7 +320,9 @@ function Footer() {
       </div>
       <div className="border-t border-footer-muted/20 px-6 py-5 text-center text-sm text-footer-muted sm:px-10">
         <p>Built with curiosity, paper, and prompts. © 2026.</p>
-        <p className={cn("mt-1")}>This is a school project. No data is collected on this site.</p>
+        <p className={cn("mt-1")}>
+          This is a school project. Visitors' data is not collected. Club members sign in with a username the teacher gives them — no email needed.
+        </p>
       </div>
     </footer>
   );
