@@ -274,7 +274,7 @@ function SideNav({ onNavigate, id }: { onNavigate?: () => void; id?: string }) {
         )}
       </ul>
       <p className="mb-2 mt-5 px-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">Site look</p>
-      <ModeButtons />
+      <div className="mb-4 px-1"><ModeButtons /></div>
       <div className="mt-auto rounded-2xl bg-card p-4 text-sm text-muted-foreground shadow-sm">
         <p className="font-semibold text-foreground">
           {CONFIG.brand} · {CONFIG.year.replace(/\s/g, "")}
