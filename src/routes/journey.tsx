@@ -4,6 +4,9 @@ import { BookOpen, Check, ChevronDown, Lightbulb, Package } from "lucide-react";
 import { DAYS, TAGS, type Day, type DayTag } from "@/lib/club-data";
 import { pageMeta } from "@/lib/seo";
 import { useLocalState } from "@/lib/local-store";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { clubContentQuery } from "@/lib/club-content";
+import { mergeDays, type MergedDay } from "@/lib/club-merge";
 import { PageHeader, Reveal, Section } from "@/components/club/Bits";
 import { FUN } from "@/components/club/Art";
 import { Progress } from "@/components/ui/progress";
@@ -11,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/journey")({
   head: () => pageMeta("The 12-day journey", "Day by day: websites, AI, paper blueprints, prompts, Lovable, testing and the big Website Showcase."),
+  loader: ({ context }) => context.queryClient.ensureQueryData(clubContentQuery),
   component: Journey,
 });
 
@@ -27,10 +31,12 @@ const FILTERS: { id: "all" | DayTag; label: string }[] = [
 function Journey() {
   const [filter, setFilter] = useState<"all" | DayTag>("all");
   const [read, setRead] = useLocalState<number[]>("days_read", []);
-  const days = DAYS.filter((d) => filter === "all" || (d.tag === filter && !d.placeholder));
+  const { data } = useSuspenseQuery(clubContentQuery);
+  const allDays = mergeDays(DAYS, data.dayNotes);
+  const days = allDays.filter((d) => filter === "all" || (d.tag === filter && !d.placeholder));
   const toggle = (n: number) => setRead((r) => (r.includes(n) ? r.filter((x) => x !== n) : [...r, n]));
-  const realDays = DAYS.filter((d) => !d.placeholder).length;
-  const readCount = read.filter((n) => DAYS.some((d) => d.n === n && !d.placeholder)).length;
+  const realDays = allDays.filter((d) => !d.placeholder).length;
+  const readCount = read.filter((n) => allDays.some((d) => d.n === n && !d.placeholder)).length;
 
   return (
     <>
@@ -98,7 +104,7 @@ function Journey() {
   );
 }
 
-function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: () => void }) {
+function DayCard({ day, read, onToggle }: { day: MergedDay; read: boolean; onToggle: () => void }) {
   const tag = TAGS[day.tag];
   const c = FUN[tag.color];
   if (day.placeholder) {
@@ -125,9 +131,11 @@ function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: (
         <h2 id={`day-${day.n}`} className="mt-2 text-2xl font-bold">
           {day.title}
         </h2>
-        <p className="mt-2 rounded-xl bg-muted px-4 py-2 text-[0.98rem]">
-          <strong>🎯 Goal:</strong> {day.objective}
-        </p>
+        {day.objective && (
+          <p className="mt-2 rounded-xl bg-muted px-4 py-2 text-[0.98rem]">
+            <strong>🎯 Goal:</strong> {day.objective}
+          </p>
+        )}
         <h3 className="mt-4 font-sans text-sm font-extrabold uppercase tracking-wide text-muted-foreground">What we did</h3>
         <ul className="mt-2 space-y-1.5">
           {day.did.map((x) => (
@@ -137,6 +145,16 @@ function DayCard({ day, read, onToggle }: { day: Day; read: boolean; onToggle: (
             </li>
           ))}
         </ul>
+        {day.teacherNotes && day.teacherNotes.length > 0 && (
+          <div className="mt-4 rounded-xl bg-fun-amber-soft px-4 py-3 text-fun-amber-ink">
+            <p className="font-bold">📝 Notes from our teacher</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {day.teacherNotes.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="mt-4 space-y-2">
           {day.materials && (
