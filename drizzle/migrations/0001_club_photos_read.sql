@@ -1,0 +1,1 @@
+create policy "Anyone views club photos" on storage.objects for select to anon, authenticated using (bucket_id = 'club-photos');
