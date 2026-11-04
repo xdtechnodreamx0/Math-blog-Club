@@ -33,9 +33,9 @@ export const FOUNDER = {
 };
 
 export const MENTORS: { name: string; className: string; emoji: string; color: FunColor; line: string }[] = [
-  { name: "Lavanya", className: "7B", emoji: "✨", color: "pink", line: "Peer educator who helped explorers plan and draw their websites." },
-  { name: "Ekta", className: "7B", emoji: "🎨", color: "teal", line: "Peer educator who helped with crafts, colours and creative ideas." },
-  { name: "Meer Fahad", className: "10A", emoji: "🧩", color: "amber", line: "Peer educator who helped explorers with prompts and the computer lab." },
+  { name: "Lavanya", className: "7B", emoji: "✨", color: "pink", line: "Peer educator and a friendly guide for our explorers." },
+  { name: "Ekta", className: "7B", emoji: "🎨", color: "teal", line: "Peer educator who cheered on every explorer." },
+  { name: "Meer Fahad", className: "10A", emoji: "🧩", color: "amber", line: "Peer educator who helped explorers learn step by step." },
 ];
 
 export const TEACHER = { name: "Miss Sana Kashif", role: "Facilitator", emoji: "🍎" };
