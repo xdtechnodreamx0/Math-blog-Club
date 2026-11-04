@@ -4,10 +4,11 @@
 - [x] Playground: Prompt Builder, Card Puzzle, Weak vs Strong, Prompt Doctor, Test Checklist, AI Says
 - [x] Student "My page" with saved prompts
 - [x] Re-check every file in the uploaded zip against the site
-- [ ] New sign-in: explorers pick name + make username (no password, name locked until sign-out or freed); teacher/mentors/admin pick name + password
-- [ ] Different powers per role (admin > teacher > mentor > explorer); sign-in manager for teacher/admin
-- [ ] Remove group-chat-like shared staff notes
-- [ ] Day / Night / Party / Study modes
-- [ ] Fix gaps found in master-prompt audit (top links at 1024px, "Salman" on mobile, noscript, safe-area, tap sizes, offline fallback, timeline progress line, swipe pairs)
+- [x] New sign-in: explorers pick name + make username (no password, name locked until sign-out or freed); teacher/mentors/admin pick name + password
+- [x] Different powers per role (admin > teacher > mentor > explorer); sign-in manager for teacher/admin
+- [x] Remove group-chat-like shared staff notes
+- [x] Day / Night / Party / Study modes
+- [x] Audit fixes: noscript, safe-area, bigger tap targets, narrow-phone header
+- [ ] Optional polish from the brief: animated timeline line, swipe for Weak vs Strong, offline photo fallback
 - [ ] Day 6 notes — waiting on the club's real notes (teacher can add them)
 - [ ] Award winners — waiting on the real winners (teacher can add them)
