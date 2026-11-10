@@ -12,3 +12,10 @@
 - [ ] Optional polish from the brief: animated timeline line, swipe for Weak vs Strong, offline photo fallback
 - [ ] Day 6 notes — waiting on the club's real notes (teacher can add them)
 - [ ] Award winners — waiting on the real winners (teacher can add them)
+## Upgrade from new zip (Nov 10)
+- [ ] Team Projects page with video previews + hosted handmade pages
+- [ ] Learning Path: 5 levels, lessons, challenges, certificates
+- [ ] Progress report, luck, emoji draws, Rankings page (public)
+- [ ] One class chat (members only)
+- [ ] Smarter AI Pixel helper (real AI, offline fallback)
+- [ ] 4 new photos; polish leftovers; publish + verify public sign-in

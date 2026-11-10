@@ -32,6 +32,36 @@ export type Database = {
         }
         Relationships: []
       }
+      chat_messages: {
+        Row: {
+          author_name: string
+          author_role: string
+          body: string
+          created_at: string
+          hidden: boolean
+          id: string
+          user_id: string
+        }
+        Insert: {
+          author_name?: string
+          author_role?: string
+          body: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          user_id?: string
+        }
+        Update: {
+          author_name?: string
+          author_role?: string
+          body?: string
+          created_at?: string
+          hidden?: boolean
+          id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       club_logins: {
         Row: {
           blocked_until: string | null
@@ -131,6 +161,57 @@ export type Database = {
           title?: string
           updated_at?: string
           updated_by?: string | null
+        }
+        Relationships: []
+      }
+      explorer_progress: {
+        Row: {
+          certificates: Json
+          challenges_done: number
+          display_name: string
+          done_lessons: string[]
+          emojis: Json
+          is_student: boolean
+          luck: number
+          passed_levels: string[]
+          score: number
+          summary: string | null
+          top_emoji: string | null
+          top_emoji_rank: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          certificates?: Json
+          challenges_done?: number
+          display_name: string
+          done_lessons?: string[]
+          emojis?: Json
+          is_student?: boolean
+          luck?: number
+          passed_levels?: string[]
+          score?: number
+          summary?: string | null
+          top_emoji?: string | null
+          top_emoji_rank?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          certificates?: Json
+          challenges_done?: number
+          display_name?: string
+          done_lessons?: string[]
+          emojis?: Json
+          is_student?: boolean
+          luck?: number
+          passed_levels?: string[]
+          score?: number
+          summary?: string | null
+          top_emoji?: string | null
+          top_emoji_rank?: number
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -261,6 +342,22 @@ export type Database = {
       is_lead: { Args: { _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       my_login_active: { Args: never; Returns: boolean }
+      public_rankings: {
+        Args: never
+        Returns: {
+          certificates: number
+          challenges_done: number
+          display_name: string
+          emoji_count: number
+          lessons: number
+          level_count: number
+          luck: number
+          score: number
+          summary: string
+          top_emoji: string
+          top_emoji_rank: number
+        }[]
+      }
       release_my_login: { Args: never; Returns: undefined }
       set_login_password: {
         Args: { _id: string; _password: string }

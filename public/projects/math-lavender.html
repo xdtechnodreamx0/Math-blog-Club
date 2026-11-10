@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Lavender 💜 Fun Math for Kids</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <sidebar>
+        <div class="logo">🪻 Math Lavender</div>
+        
+        <button class="nav-btn active" onclick="showPage(1)">🏠 1. Home</button>
+        
+        <div class="nav-group-title">Grade 1</div>
+        <button class="nav-btn" onclick="showPage(2)">🔢 2. Counting Fun</button>
+        <button class="nav-btn" onclick="showPage(3)">🔷 3. Shapes & Colors</button>
+
+        <div class="nav-group-title">Grade 2</div>
+        <button class="nav-btn" onclick="showPage(4)">➕ 4. Adding & Subtraction</button>
+        <button class="nav-btn" onclick="showPage(5)">⏰ 5. Time & Money</button>
+
+        <div class="nav-group-title">Grade 3</div>
+        <button class="nav-btn" onclick="showPage(6)">✖️ 6. Multiplication</button>
+        
+        <div class="nav-group-title">Rewards</div>
+        <button class="nav-btn" onclick="showPage(7)">🏆 7. Get Certificate</button>
+    </sidebar>
+
+    <main>
+        <!-- Page 1: Home -->
+        <div id="page-1" class="page active">
+            <div class="card">
+                <h1>Welcome to Math Lavender! 🪻✨</h1>
+                <p>Learn math through fun, colorful games, puzzles, and interactive lessons made just for Grades 1 through 4!</p>
+                <div class="interactive-box">
+                    <h3>🎉 Ready to start your adventure?</h3>
+                    <p>Earn stars as you complete pages and unlock your official Math Champion Certificate!</p>
+                    <button class="btn btn-green" onclick="showPage(2)">Start Grade 1 Lessons ➔</button>
+                </div>
+            </div>
+            <div class="card">
+                <h2>🌟 Today's Lavender Math Fun Fact</h2>
+                <p id="daily-fact">Did you know? Honeybees perform a special "waggle dance" that uses math angles to show other bees where flowers are!</p>
+                <button class="btn" onclick="fetchNewFact()">Get New Fact from Python Backend</button>
+            </div>
+        </div>
+
+        <!-- Page 2: Grade 1 - Counting -->
+        <div id="page-2" class="page">
+            <div class="card">
+                <h2>Page 2: Grade 1 — Interactive Counting 🍎</h2>
+                <p>Count the apples below by clicking on them!</p>
+                <div class="interactive-box">
+                    <div id="apple-container"></div>
+                    <h3 style="margin-top:15px;">Apples Counted: <span id="apple-count" style="color:var(--primary);">0</span></h3>
+                    <button class="btn" onclick="resetApples()">Reset & Try Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Grade 1 - Shapes -->
+        <div id="page-3" class="page">
+            <div class="card">
+                <h2>Page 3: Grade 1 — Shapes & Colors 🟡🔺🟦</h2>
+                <p>Click the correct shape!</p>
+                <div class="interactive-box">
+                    <h3>Question: Which shape is a <strong>Triangle</strong>?</h3>
+                    <div class="quiz-options">
+                        <button class="option-btn" onclick="checkShape(false)">🔵 Circle</button>
+                        <button class="option-btn" onclick="checkShape(true)">🔺 Triangle</button>
+                        <button class="option-btn" onclick="checkShape(false)">🟩 Square</button>
+                        <button class="option-btn" onclick="checkShape(false)">⭐ Star</button>
+                    </div>
+                    <div id="shape-feedback" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Grade 2 - Addition -->
+        <div id="page-4" class="page">
+            <div class="card">
+                <h2>Page 4: Grade 2 — Double Digit Addition ➕</h2>
+                <p>Solve the addition problem below!</p>
+                <div class="interactive-box">
+                    <h1 style="font-size:3rem;">24 + 13 = ?</h1>
+                    <div class="quiz-options">
+                        <button class="option-btn" onclick="checkMath(4, false)">35</button>
+                        <button class="option-btn" onclick="checkMath(4, true)">37</button>
+                        <button class="option-btn" onclick="checkMath(4, false)">40</button>
+                        <button class="option-btn" onclick="checkMath(4, false)">27</button>
+                    </div>
+                    <div id="math-4-feedback" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Grade 2 - Time & Money -->
+        <div id="page-5" class="page">
+            <div class="card">
+                <h2>Page 5: Grade 2 — Time & Money 🪙⏰</h2>
+                <p>How much money is shown?</p>
+                <div class="interactive-box">
+                    <p style="font-size:2rem;">🪙 25¢ + 🪙 10¢ + 🪙 5¢</p>
+                    <div class="quiz-options">
+                        <button class="option-btn" onclick="checkMoney(false)">30¢</button>
+                        <button class="option-btn" onclick="checkMoney(true)">40¢</button>
+                        <button class="option-btn" onclick="checkMoney(false)">50¢</button>
+                        <button class="option-btn" onclick="checkMoney(false)">35¢</button>
+                    </div>
+                    <div id="money-feedback" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Grade 3 - Multiplication -->
+        <div id="page-6" class="page">
+            <div class="card">
+                <h2>Page 6: Grade 3 — Multiplication Table ✖️</h2>
+                <p>Multiplication is just repeated addition!</p>
+                <div class="interactive-box">
+                    <h2>3 Groups of 4 Stars</h2>
+                    <p style="font-size:2rem;">⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐</p>
+                    <h3>3 × 4 = ?</h3>
+                    <div class="quiz-options">
+                        <button class="option-btn" onclick="checkMulti(false)">10</button>
+                        <button class="option-btn" onclick="checkMulti(true)">12</button>
+                        <button class="option-btn" onclick="checkMulti(false)">14</button>
+                        <button class="option-btn" onclick="checkMulti(false)">16</button>
+                    </div>
+                    <div id="multi-feedback" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 7: Certificate -->
+        <div id="page-7" class="page">
+            <div class="card cert-container">
+                <h2>🏆 Claim Your Certificate</h2>
+                <p>Type your name below to print your custom certificate!</p>
+                <input type="text" id="student-name" placeholder="Enter Your Name Here" oninput="drawCertificate()">
+                <br>
+                <canvas id="certCanvas" width="600" height="400"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
