@@ -1,6 +1,6 @@
 // Server-only: talks to the Lovable AI Gateway for Pixel and progress descriptions.
 import { generateResponse, GatewayError } from "@lovable.dev/ai-gateway";
-import { CONFIG, DAYS, FOUNDER, MENTORS, TEACHER, ROSTER } from "@/lib/club-data";
+import { DAYS, FOUNDER, MENTORS, TEACHER, ROSTER } from "@/lib/club-data";
 import { LEVELS } from "@/lib/learning-data";
 import { PROJECTS } from "@/lib/projects-data";
 
@@ -11,7 +11,7 @@ export function siteFacts(): string {
   const levels = LEVELS.map((l) => `${l.name} (${l.lessons.map((x) => x.title).join(", ")})`).join("; ");
   const projects = PROJECTS.map((p) => `${p.title}: ${p.blurb}`).join("; ");
   return [
-    `Site: ${CONFIG.clubName ?? "Math Blog Club"} — AI Explorers Learning Journey, Class 4C (Grade 4), Aga Khan School, Garden, Karachi, 2026–2027.`,
+    `Site: Math Blog Club — AI Explorers Learning Journey, Class 4C (Grade 4), Aga Khan School, Garden, Karachi, 2026–2027.`,
     `Founder: ${FOUNDER.name} (10B), the Cool Founder. Mentors: ${MENTORS.map((m) => `${m.name} ${m.className}`).join(", ")}. Teacher: ${TEACHER.name} (Facilitator).`,
     `Explorers (${ROSTER.length}): ${ROSTER.join(", ")}.`,
     `Club days: ${days}.`,
