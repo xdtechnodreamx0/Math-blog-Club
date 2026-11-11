@@ -34,7 +34,7 @@ const NAV = [
   { to: "/awards", label: "Awards", icon: Trophy },
 ] as const;
 
-const TOP = ["/journey", "/roster", "/photos", "/playground"] as const;
+const TOP = ["/journey", "/learn", "/projects", "/playground"] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
