@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { Bot, FileText, Gamepad2, Home, Images, Info, Map, Trophy, Users, ArrowUp, Contact, LogIn, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { Bot, FileText, Gamepad2, Home, Images, Info, Map, Trophy, Users, ArrowUp, Contact, LogIn, LogOut, ShieldCheck, UserRound, GraduationCap, Medal, Rocket, MessagesSquare } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,6 +28,9 @@ const NAV = [
   { to: "/photos", label: "Photos", icon: Images },
   { to: "/worksheets", label: "Worksheets", icon: FileText },
   { to: "/playground", label: "Playground", icon: Gamepad2 },
+  { to: "/learn", label: "Learning Path", icon: GraduationCap },
+  { to: "/rankings", label: "Rankings", icon: Medal },
+  { to: "/projects", label: "Team Projects", icon: Rocket },
   { to: "/awards", label: "Awards", icon: Trophy },
 ] as const;
 
@@ -212,6 +215,7 @@ function SideNav({ onNavigate, id }: { onNavigate?: () => void; id?: string }) {
     ? [
         ...(staff ? [{ to: "/teacher" as const, label: "Teacher page", icon: ShieldCheck }] : []),
         { to: "/me" as const, label: "My page", icon: UserRound },
+        { to: "/chat" as const, label: "Class chat", icon: MessagesSquare },
       ]
     : [{ to: "/auth" as const, label: "Sign in", icon: LogIn }];
   return (
