@@ -15,8 +15,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AwardsRouteImport } from './routes/awards'
 import { Route as JourneyRouteImport } from './routes/journey'
+import { Route as LearnRouteImport } from './routes/learn'
 import { Route as PhotosRouteImport } from './routes/photos'
 import { Route as PlaygroundRouteImport } from './routes/playground'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as RosterRouteImport } from './routes/roster'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WorksheetsRouteImport } from './routes/worksheets'
@@ -52,6 +55,11 @@ const JourneyRoute = JourneyRouteImport.update({
   path: '/journey',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PhotosRoute = PhotosRouteImport.update({
   id: '/photos',
   path: '/photos',
@@ -60,6 +68,16 @@ const PhotosRoute = PhotosRouteImport.update({
 const PlaygroundRoute = PlaygroundRouteImport.update({
   id: '/playground',
   path: '/playground',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingsRoute = RankingsRouteImport.update({
+  id: '/rankings',
+  path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RosterRoute = RosterRouteImport.update({
@@ -94,8 +112,11 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
+  '/learn': typeof LearnRoute
   '/photos': typeof PhotosRoute
   '/playground': typeof PlaygroundRoute
+  '/projects': typeof ProjectsRoute
+  '/rankings': typeof RankingsRoute
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
@@ -108,8 +129,11 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
+  '/learn': typeof LearnRoute
   '/photos': typeof PhotosRoute
   '/playground': typeof PlaygroundRoute
+  '/projects': typeof ProjectsRoute
+  '/rankings': typeof RankingsRoute
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
@@ -124,8 +148,11 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/awards': typeof AwardsRoute
   '/journey': typeof JourneyRoute
+  '/learn': typeof LearnRoute
   '/photos': typeof PhotosRoute
   '/playground': typeof PlaygroundRoute
+  '/projects': typeof ProjectsRoute
+  '/rankings': typeof RankingsRoute
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
@@ -140,8 +167,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/awards'
     | '/journey'
+    | '/learn'
     | '/photos'
     | '/playground'
+    | '/projects'
+    | '/rankings'
     | '/roster'
     | '/team'
     | '/worksheets'
@@ -154,8 +184,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/awards'
     | '/journey'
+    | '/learn'
     | '/photos'
     | '/playground'
+    | '/projects'
+    | '/rankings'
     | '/roster'
     | '/team'
     | '/worksheets'
@@ -169,8 +202,11 @@ export interface FileRouteTypes {
     | '/auth'
     | '/awards'
     | '/journey'
+    | '/learn'
     | '/photos'
     | '/playground'
+    | '/projects'
+    | '/rankings'
     | '/roster'
     | '/team'
     | '/worksheets'
@@ -185,8 +221,11 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   AwardsRoute: typeof AwardsRoute
   JourneyRoute: typeof JourneyRoute
+  LearnRoute: typeof LearnRoute
   PhotosRoute: typeof PhotosRoute
   PlaygroundRoute: typeof PlaygroundRoute
+  ProjectsRoute: typeof ProjectsRoute
+  RankingsRoute: typeof RankingsRoute
   RosterRoute: typeof RosterRoute
   TeamRoute: typeof TeamRoute
   WorksheetsRoute: typeof WorksheetsRoute
@@ -236,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/photos': {
       id: '/photos'
       path: '/photos'
@@ -248,6 +294,20 @@ declare module '@tanstack/react-router' {
       path: '/playground'
       fullPath: '/playground'
       preLoaderRoute: typeof PlaygroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rankings': {
+      id: '/rankings'
+      path: '/rankings'
+      fullPath: '/rankings'
+      preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roster': {
@@ -308,8 +368,11 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   AwardsRoute: AwardsRoute,
   JourneyRoute: JourneyRoute,
+  LearnRoute: LearnRoute,
   PhotosRoute: PhotosRoute,
   PlaygroundRoute: PlaygroundRoute,
+  ProjectsRoute: ProjectsRoute,
+  RankingsRoute: RankingsRoute,
   RosterRoute: RosterRoute,
   TeamRoute: TeamRoute,
   WorksheetsRoute: WorksheetsRoute,
