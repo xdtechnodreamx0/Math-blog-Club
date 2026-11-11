@@ -7,7 +7,7 @@ import { PROJECTS } from "@/lib/projects-data";
 const MODEL = "openai/gpt-6.1-terra" as const;
 
 export function siteFacts(): string {
-  const days = DAYS.map((d) => `Day ${d.day}: ${d.title}`).join("; ");
+  const days = DAYS.map((d) => d.placeholder ? `Day ${d.n}: notes coming soon` : `Day ${d.n}: ${d.title} — ${d.objective}`).join("; ");
   const levels = LEVELS.map((l) => `${l.name} (${l.lessons.map((x) => x.title).join(", ")})`).join("; ");
   const projects = PROJECTS.map((p) => `${p.title}: ${p.blurb}`).join("; ");
   return [
