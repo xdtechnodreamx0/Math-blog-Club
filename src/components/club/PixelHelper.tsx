@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Send, X } from "lucide-react";
 import { answerQuestion, QUICK_CHIPS } from "@/lib/helper";
+import { useServerFn } from "@tanstack/react-start";
+import { askPixel } from "@/lib/pixel.functions";
+import { useAuth } from "@/hooks/use-auth";
 import { PixelRobot } from "./Art";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +20,7 @@ type Msg = { from: "pixel" | "me"; text: string; chips?: string[] };
 
 const WELCOME: Msg = {
   from: "pixel",
-  text: "Hi explorer! 👋 I'm Pixel, your club helper. Ask me about websites, prompts or any of our 12 days!",
+  text: "Hi explorer! 👋 I'm Pixel, your club helper. Ask me anything — maths, science, prompts, websites or our club days!",
   chips: QUICK_CHIPS,
 };
 
@@ -26,21 +29,27 @@ export function HelperProvider({ children }: { children: ReactNode }) {
   const [msgs, setMsgs] = useState<Msg[]>([WELCOME]);
   const [typing, setTyping] = useState(false);
 
+  const askFn = useServerFn(askPixel);
+  const auth = useAuth();
+  const msgsRef = useRef(msgs);
+  msgsRef.current = msgs;
+
   const ask = (q: string) => {
-    const question = q.trim().slice(0, 200);
+    const question = q.trim().slice(0, 300);
     if (!question) return;
     setOpen(true);
+    const history = msgsRef.current.slice(1).map((m) => ({ from: m.from, text: m.text }));
     setMsgs((m) => [...m, { from: "me", text: question }]);
     setTyping(true);
-    const reply = answerQuestion(question);
-    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(
-      () => {
+    const offline = answerQuestion(question);
+    const me = auth.profile ? `Name: ${auth.profile.display_name}. Roles: ${auth.roles.join(", ") || "visitor"}.` : "";
+    askFn({ data: { question, history, me } })
+      .then((r) => r.text)
+      .catch(() => null)
+      .then((text) => {
         setTyping(false);
-        setMsgs((m) => [...m, { from: "pixel", text: reply.text, chips: reply.followUps }]);
-      },
-      reduce ? 0 : 650,
-    );
+        setMsgs((m) => [...m, { from: "pixel", text: text ?? offline.text, chips: offline.followUps }]);
+      });
   };
 
   return (
@@ -127,7 +136,7 @@ function HelperWidget({ msgs, typing }: { msgs: Msg[]; typing: boolean }) {
               <div key={i} className={cn("flex", m.from === "me" ? "justify-end" : "justify-start")}>
                 <p
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.98rem] shadow-sm animate-pop",
+                    "max-w-[85%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-[0.98rem] shadow-sm animate-pop",
                     m.from === "me" ? "rounded-br-md bg-primary text-primary-foreground" : "rounded-bl-md bg-card text-foreground",
                   )}
                 >
