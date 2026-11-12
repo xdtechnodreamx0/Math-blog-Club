@@ -16,7 +16,9 @@ export const askPixel = createServerFn({ method: "POST" })
     return { text: await askAI(data.question, data.history, extra) };
   });
 
-export const getRankings = createServerFn({ method: "GET" }).handler(async () => {
+export type RankingRow = { display_name: string; level_count: number; lessons: number; challenges_done: number; score: number; luck: number; emoji_count: number; top_emoji: string | null; top_emoji_rank: number; certificates: number; summary: string | null };
+
+export const getRankings = createServerFn({ method: "GET" }).handler(async (): Promise<RankingRow[]> => {
   const { createClient } = await import("@supabase/supabase-js");
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
@@ -27,5 +29,5 @@ export const getRankings = createServerFn({ method: "GET" }).handler(async () =>
   });
   const { data, error } = await db.rpc("public_rankings");
   if (error) { console.error("rankings", error.message); return []; }
-  return data ?? [];
+  return (data ?? []) as RankingRow[];
 });

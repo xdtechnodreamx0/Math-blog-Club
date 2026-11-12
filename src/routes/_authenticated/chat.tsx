@@ -43,7 +43,9 @@ function Chat() {
     return () => { supabase.removeChannel(ch); };
   }, [qc]);
 
-  useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight }); }, [msgs.data]);
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+  }, [msgs.data]);
 
   const send = async (e: FormEvent) => {
     e.preventDefault();
