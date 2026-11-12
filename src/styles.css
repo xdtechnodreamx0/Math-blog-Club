@@ -571,3 +571,9 @@
   content: attr(data-fallback);
   font-size: 4rem;
 }
+
+@media print {
+  body * { visibility: hidden; }
+  .certificate, .certificate * { visibility: visible; }
+  .certificate { position: fixed; inset: 0; margin: auto; height: fit-content; }
+}
