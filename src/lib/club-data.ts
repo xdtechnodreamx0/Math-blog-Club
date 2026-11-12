@@ -370,6 +370,21 @@ export const PHOTOS: Photo[] = [
     emoji: "🧑‍🏫",
     caption: "Mentors teaching",
     alt: "Collage of six photos: mentors presenting and writing on the whiteboard, a class rules poster, and students working with paper.",
+  },  {
+    src: thumbsUpLab.url,
+    width: 1400,
+    height: 1400,
+    emoji: "👍",
+    caption: "Thumbs up in the lab",
+    alt: "Collage of photos in the computer lab: explorers giving thumbs-up next to their screens, and a group photo with the teacher.",
+  },
+  {
+    src: artWallLab.url,
+    width: 1400,
+    height: 1400,
+    emoji: "🎨",
+    caption: "Building by the art wall",
+    alt: "Collage of explorers in coloured house shirts working at computers in front of a bright painted art wall.",
   },
 ];
 
