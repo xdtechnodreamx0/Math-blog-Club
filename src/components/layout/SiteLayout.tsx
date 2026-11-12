@@ -135,12 +135,12 @@ function TopBar({ drawer, onBurger }: { drawer: boolean; onBurger: () => void })
           {TOP.map((to) => {
             const item = NAV.find((n) => n.to === to)!;
             return (
-              <Link key={to} to={to} className="nav-underline font-semibold text-foreground">
+              <Link key={to} to={to} className="nav-underline whitespace-nowrap font-semibold text-foreground">
                 {item.label}
               </Link>
             );
           })}
-          <button type="button" onClick={() => setOpen(true)} className="nav-underline font-semibold text-foreground">
+          <button type="button" onClick={() => setOpen(true)} className="nav-underline whitespace-nowrap font-semibold text-foreground">
             Helper
           </button>
         </nav>
