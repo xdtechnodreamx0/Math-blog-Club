@@ -5,6 +5,8 @@ import showOffDay from "@/assets/show-off-day.webp.asset.json";
 import drawingCrafting from "@/assets/drawing-crafting.webp.asset.json";
 import mentorsTeaching from "@/assets/mentors-teaching.webp.asset.json";
 import computerLab from "@/assets/computer-lab.webp.asset.json";
+import artWallLab from "@/assets/art-wall-lab.webp.asset.json";
+import thumbsUpLab from "@/assets/thumbs-up-lab.webp.asset.json";
 import worksheetGood from "@/assets/worksheet-good-prompt.webp.asset.json";
 import worksheetBuilder from "@/assets/worksheet-prompt-builder.webp.asset.json";
 
