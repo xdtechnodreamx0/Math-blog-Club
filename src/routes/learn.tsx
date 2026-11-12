@@ -39,7 +39,7 @@ function Learn() {
         <div className="mx-auto max-w-5xl space-y-8">
           {!prog.signedIn ? (
             <div className="rounded-3xl border bg-fun-amber/10 p-5 text-center">
-              <p className="font-semibold">You can read every lesson now. <Link to="/auth" className="underline">Sign in</Link> to save progress, take challenges and earn certificates. 🏅</p>
+              <p className="font-semibold">You can read every lesson now. <Link to="/auth" search={{ redirect: "/learn" }} className="underline">Sign in</Link> to save progress, take challenges and earn certificates. 🏅</p>
             </div>
           ) : (
             <div className="rounded-3xl border bg-card p-5 shadow-sm">

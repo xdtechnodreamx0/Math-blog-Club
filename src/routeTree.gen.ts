@@ -23,6 +23,7 @@ import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as RosterRouteImport } from './routes/roster'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WorksheetsRouteImport } from './routes/worksheets'
+import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
 import { Route as AuthenticatedMeRouteImport } from './routes/_authenticated/me'
 import { Route as AuthenticatedTeacherRouteImport } from './routes/_authenticated/teacher'
 
@@ -95,6 +96,11 @@ const WorksheetsRoute = WorksheetsRouteImport.update({
   path: '/worksheets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedMeRoute = AuthenticatedMeRouteImport.update({
   id: '/me',
   path: '/me',
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/chat': typeof AuthenticatedChatRoute
   '/me': typeof AuthenticatedMeRoute
   '/teacher': typeof AuthenticatedTeacherRoute
 }
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/chat': typeof AuthenticatedChatRoute
   '/me': typeof AuthenticatedMeRoute
   '/teacher': typeof AuthenticatedTeacherRoute
 }
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/roster': typeof RosterRoute
   '/team': typeof TeamRoute
   '/worksheets': typeof WorksheetsRoute
+  '/_authenticated/chat': typeof AuthenticatedChatRoute
   '/_authenticated/me': typeof AuthenticatedMeRoute
   '/_authenticated/teacher': typeof AuthenticatedTeacherRoute
 }
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/chat'
     | '/me'
     | '/teacher'
   fileRoutesByTo: FileRoutesByTo
@@ -192,6 +202,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/chat'
     | '/me'
     | '/teacher'
   id:
@@ -210,6 +221,7 @@ export interface FileRouteTypes {
     | '/roster'
     | '/team'
     | '/worksheets'
+    | '/_authenticated/chat'
     | '/_authenticated/me'
     | '/_authenticated/teacher'
   fileRoutesById: FileRoutesById
@@ -331,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorksheetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/chat': {
+      id: '/_authenticated/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AuthenticatedChatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/me': {
       id: '/_authenticated/me'
       path: '/me'
@@ -349,11 +368,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedChatRoute: typeof AuthenticatedChatRoute
   AuthenticatedMeRoute: typeof AuthenticatedMeRoute
   AuthenticatedTeacherRoute: typeof AuthenticatedTeacherRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedChatRoute: AuthenticatedChatRoute,
   AuthenticatedMeRoute: AuthenticatedMeRoute,
   AuthenticatedTeacherRoute: AuthenticatedTeacherRoute,
 }

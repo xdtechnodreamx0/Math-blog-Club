@@ -48,7 +48,7 @@ export function HelperProvider({ children }: { children: ReactNode }) {
       .catch(() => null)
       .then((text) => {
         setTyping(false);
-        setMsgs((m) => [...m, { from: "pixel", text: text ?? offline.text, chips: offline.followUps }]);
+        setMsgs((m) => [...m, { from: "pixel", text: text ? text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "") : offline.text, chips: offline.followUps }]);
       });
   };
 

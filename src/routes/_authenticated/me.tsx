@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { canEditContent, mainRole, ROLE_EMOJI, ROLE_LABEL } from "@/lib/accounts";
 import { FORMULA, scorePrompt } from "@/lib/prompt-doctor";
 import { pageMeta } from "@/lib/seo";
+import { ProgressReport } from "@/components/learn/ProgressReport";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/me")({
@@ -66,6 +67,7 @@ function MyPage() {
         intro="This is your own page. Write prompts, see your stars, and keep your best ones in your notebook."
       />
       <Section>
+        <div className="mx-auto mb-8 max-w-5xl"><ProgressReport /></div>
         <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1.2fr_1fr]">
           <form onSubmit={save} className="card-fun space-y-4 p-6">
             <h2 className="text-2xl font-bold">✍️ Write a prompt</h2>
