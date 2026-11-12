@@ -50,9 +50,15 @@ function Chat() {
   const send = async (e: FormEvent) => {
     e.preventDefault();
     const check = cleanChat(text);
-    if (!check.ok) return toast.error(check.reason);
+    if (!check.ok) {
+      toast.error(check.reason);
+      return;
+    }
     const { error } = await supabase.from("chat_messages").insert({ body: check.text });
-    if (error) return toast.error("Message didn't send. Try again.");
+    if (error) {
+      toast.error("Message did not send. Try again.");
+      return;
+    }
     setText("");
     qc.invalidateQueries({ queryKey: ["chat"] });
   };
