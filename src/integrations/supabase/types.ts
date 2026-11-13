@@ -140,6 +140,78 @@ export type Database = {
         }
         Relationships: []
       }
+      club_projects: {
+        Row: {
+          added_by: string | null
+          blurb: string
+          created_at: string
+          emoji: string
+          group_name: string
+          href: string
+          id: string
+          members: string
+          section: string
+          sort_order: number
+          tags: string[]
+          title: string
+        }
+        Insert: {
+          added_by?: string | null
+          blurb?: string
+          created_at?: string
+          emoji?: string
+          group_name?: string
+          href: string
+          id?: string
+          members?: string
+          section?: string
+          sort_order?: number
+          tags?: string[]
+          title: string
+        }
+        Update: {
+          added_by?: string | null
+          blurb?: string
+          created_at?: string
+          emoji?: string
+          group_name?: string
+          href?: string
+          id?: string
+          members?: string
+          section?: string
+          sort_order?: number
+          tags?: string[]
+          title?: string
+        }
+        Relationships: []
+      }
+      club_worksheets: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          description: string
+          id: string
+          path: string
+          title: string
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          path: string
+          title: string
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          path?: string
+          title?: string
+        }
+        Relationships: []
+      }
       day_notes: {
         Row: {
           day: number
@@ -171,6 +243,10 @@ export type Database = {
           display_name: string
           done_lessons: string[]
           emojis: Json
+          game_day: string | null
+          game_points: number
+          game_points_today: number
+          games_played: number
           is_student: boolean
           luck: number
           passed_levels: string[]
@@ -187,6 +263,10 @@ export type Database = {
           display_name: string
           done_lessons?: string[]
           emojis?: Json
+          game_day?: string | null
+          game_points?: number
+          game_points_today?: number
+          games_played?: number
           is_student?: boolean
           luck?: number
           passed_levels?: string[]
@@ -203,6 +283,10 @@ export type Database = {
           display_name?: string
           done_lessons?: string[]
           emojis?: Json
+          game_day?: string | null
+          game_points?: number
+          game_points_today?: number
+          games_played?: number
           is_student?: boolean
           luck?: number
           passed_levels?: string[]
@@ -349,6 +433,8 @@ export type Database = {
           challenges_done: number
           display_name: string
           emoji_count: number
+          game_points: number
+          games_played: number
           lessons: number
           level_count: number
           luck: number
