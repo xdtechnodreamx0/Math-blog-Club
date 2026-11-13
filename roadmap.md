@@ -27,3 +27,4 @@
 - [ ] Pixel inside class chat (AI button + popup, posts to chat, uses chat history); personal Pixel history kept
 - [ ] Rename to "math blog club" with fun font + emojis
 - [ ] Salman = founder + mentor + admin
+- [ ] More Extra projects — waiting for the user to send links
