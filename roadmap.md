@@ -19,3 +19,11 @@
 - [ ] One class chat (members only)
 - [ ] Smarter AI Pixel helper (real AI, offline fallback)
 - [ ] 4 new photos; polish leftovers; publish + verify public sign-in
+## Nov 13 requests
+- [ ] Staff Pixel knows who is signed in + everyone's progress
+- [ ] Games section: real games, solo / vs bot / online, points
+- [ ] Projects managed in-site (staff add/remove, Team vs Extra, groups, labels, live visuals); add questworthy-math-club to Extra
+- [ ] Admin manages worksheets
+- [ ] Pixel inside class chat (AI button + popup, posts to chat, uses chat history); personal Pixel history kept
+- [ ] Rename to "math blog club" with fun font + emojis
+- [ ] Salman = founder + mentor + admin
