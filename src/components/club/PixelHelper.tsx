@@ -3,6 +3,7 @@ import { Send, X } from "lucide-react";
 import { answerQuestion, QUICK_CHIPS } from "@/lib/helper";
 import { useServerFn } from "@tanstack/react-start";
 import { askPixel } from "@/lib/pixel.functions";
+import { askPixelMember } from "@/lib/staff-ai.functions";
 import { useAuth } from "@/hooks/use-auth";
 import { PixelRobot } from "./Art";
 import { cn } from "@/lib/utils";
@@ -30,7 +31,20 @@ export function HelperProvider({ children }: { children: ReactNode }) {
   const [typing, setTyping] = useState(false);
 
   const askFn = useServerFn(askPixel);
+  const memberFn = useServerFn(askPixelMember);
   const auth = useAuth();
+  const storeKey = `pixel-history-${auth.userId ?? "guest"}`;
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storeKey) ?? "null") as Msg[] | null;
+      setMsgs(Array.isArray(saved) && saved.length ? saved : [WELCOME]);
+    } catch {
+      setMsgs([WELCOME]);
+    }
+  }, [storeKey]);
+  useEffect(() => {
+    if (msgs.length > 1) localStorage.setItem(storeKey, JSON.stringify(msgs.slice(-40)));
+  }, [msgs, storeKey]);
   const msgsRef = useRef(msgs);
   msgsRef.current = msgs;
 
@@ -43,7 +57,7 @@ export function HelperProvider({ children }: { children: ReactNode }) {
     setTyping(true);
     const offline = answerQuestion(question);
     const me = auth.profile ? `Name: ${auth.profile.display_name}. Roles: ${auth.roles.join(", ") || "visitor"}.` : "";
-    askFn({ data: { question, history, me } })
+    (auth.userId ? memberFn({ data: { question, history } }) : askFn({ data: { question, history, me } }))
       .then((r) => r.text)
       .catch(() => null)
       .then((text) => {

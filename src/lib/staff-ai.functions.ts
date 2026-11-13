@@ -55,6 +55,6 @@ export const askPixelInChat = createServerFn({ method: "POST" })
     const { askAI } = await import("@/lib/pixel-ai.server");
     const answer = (await askAI(check.text, [], `You are answering inside the class group chat; everyone can read it. Keep it short. Recent chat (oldest first):\n${log}`)) ?? "Sorry, I can't think right now. Try again in a moment! 🤖";
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await supabaseAdmin.from("chat_messages").insert({ user_id: ctx.userId, author_name: "Pixel", author_role: "pixel", body: answer.replace(/\*\*(.+?)\*\*/g, "$1").slice(0, 1200) });
+    await supabaseAdmin.from("chat_messages").insert({ user_id: "00000000-0000-0000-0000-000000000000", author_name: "Pixel", author_role: "pixel", body: answer.replace(/\*\*(.+?)\*\*/g, "$1").slice(0, 1200) });
     return { ok: true };
   });
