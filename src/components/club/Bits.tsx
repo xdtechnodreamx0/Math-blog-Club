@@ -115,7 +115,7 @@ export function PageHeader({
 
 export function FounderBadge({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="founder-ring inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-sm font-bold text-foreground">
+    <span className="founder-ring inline-flex shrink-0 items-center whitespace-nowrap gap-2 rounded-full px-2.5 py-1 text-sm font-bold text-foreground">
       <FounderEmblem className="h-6 w-6 shrink-0" />
       <span className={cn(compact ? "hidden sm:inline" : "inline")}>🚀 {CONFIG.founderBadge}</span>
       <span className={cn(compact ? "sm:hidden" : "hidden")}>Salman</span>
