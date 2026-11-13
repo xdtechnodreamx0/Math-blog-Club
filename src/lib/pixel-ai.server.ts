@@ -53,7 +53,7 @@ export async function describeProgress(p: { name: string; percent: number; level
       model: MODEL,
       instructions: "Write ONE cheerful sentence (max 25 words) describing a Grade 4 student's learning progress on a kids' site. Encouraging, specific, no made-up facts, include their top emoji if given.",
       input: [{ role: "user" as const, content: JSON.stringify(p) }],
-      max_output_tokens: 80,
+      max_output_tokens: 400,
     });
     return textOf(res) || null;
   } catch (e) {
