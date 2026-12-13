@@ -43,6 +43,13 @@
       "when": 1794571629928,
       "tag": "0005_projects_worksheets_games_chat_ai",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797164148066,
+      "tag": "0006_limit_public_club_photo_reads",
+      "breakpoints": true
     }
   ]
 }
