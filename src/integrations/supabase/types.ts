@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string
           winner: string
         }
+        ComputedFields: never
         Insert: {
           award: string
           updated_at?: string
@@ -42,6 +43,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string
           author_role?: string
@@ -77,6 +79,7 @@ export type Database = {
           user_id: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           blocked_until?: string | null
           created_at?: string
@@ -118,6 +121,7 @@ export type Database = {
           uploaded_by: string | null
           width: number
         }
+        ComputedFields: never
         Insert: {
           alt: string
           caption: string
@@ -155,6 +159,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           blurb?: string
@@ -194,6 +199,7 @@ export type Database = {
           path: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           added_by?: string | null
           created_at?: string
@@ -220,6 +226,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           day: number
           notes: string
@@ -238,11 +245,11 @@ export type Database = {
       }
       explorer_progress: {
         Row: {
-          certificates: Json
+          certificates: NonNullable<Json>
           challenges_done: number
           display_name: string
           done_lessons: string[]
-          emojis: Json
+          emojis: NonNullable<Json>
           game_day: string | null
           game_points: number
           game_points_today: number
@@ -257,12 +264,13 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          certificates?: Json
+          certificates?: NonNullable<Json>
           challenges_done?: number
           display_name: string
           done_lessons?: string[]
-          emojis?: Json
+          emojis?: NonNullable<Json>
           game_day?: string | null
           game_points?: number
           game_points_today?: number
@@ -278,11 +286,11 @@ export type Database = {
           user_id: string
         }
         Update: {
-          certificates?: Json
+          certificates?: NonNullable<Json>
           challenges_done?: number
           display_name?: string
           done_lessons?: string[]
-          emojis?: Json
+          emojis?: NonNullable<Json>
           game_day?: string | null
           game_points?: number
           game_points_today?: number
@@ -306,6 +314,7 @@ export type Database = {
           id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -327,6 +336,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -349,6 +359,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           author_name: string
@@ -373,6 +384,7 @@ export type Database = {
           stars: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -395,6 +407,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -425,9 +438,9 @@ export type Database = {
       }
       is_lead: { Args: { _user_id: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
-      my_login_active: { Args: never; Returns: boolean }
+      my_login_active: { Args: Record<PropertyKey, never>; Returns: boolean }
       public_rankings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           certificates: number
           challenges_done: number
@@ -444,7 +457,7 @@ export type Database = {
           top_emoji_rank: number
         }[]
       }
-      release_my_login: { Args: never; Returns: undefined }
+      release_my_login: { Args: Record<PropertyKey, never>; Returns: undefined }
       set_login_password: {
         Args: { _id: string; _password: string }
         Returns: undefined
